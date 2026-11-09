@@ -34,25 +34,13 @@ export function AuthTab({ initialMode = 'login', onLoginSuccess, currentUser, on
         first_name: result.user.displayName?.split(' ')[0] || userEmail.split('@')[0],
         last_name: result.user.displayName?.split(' ').slice(1).join(' ') || '',
         email: userEmail,
-        company: 'Geregistreerd Lid — logs.rent',
-        company_tags: ['#logs_rent'],
-        tags: ['#logs_rent_trader', 'Google OAuth Lid'],
+        company: 'Logs.rent',
+        company_tags: ['#logs-rent'],
+        tags: ['#logs-rent', 'Google OAuth Lid'],
         status: 'active'
       }).catch(() => {});
 
-      // Sync to CRMos
-    const names = fullName.trim().split(' ');
-    crmos.upsertContact({
-      first_name: names[0] || cleanEmail.split('@')[0],
-      last_name: names.slice(1).join(' ') || '',
-      email: cleanEmail,
-      company: 'Geregistreerd Lid — logs.rent',
-      company_tags: ['#logs_rent'],
-      tags: ['#logs_rent_trader', isRegister ? 'Nieuwe Registratie' : 'Inloggen'],
-      status: 'active'
-    }).catch(() => {});
-
-    setSuccess(true);
+      setSuccess(true);
       setTimeout(() => {
         onLoginSuccess(userEmail);
         setSuccess(false);
@@ -88,9 +76,9 @@ export function AuthTab({ initialMode = 'login', onLoginSuccess, currentUser, on
       first_name: names[0] || cleanEmail.split('@')[0],
       last_name: names.slice(1).join(' ') || '',
       email: cleanEmail,
-      company: 'Geregistreerd Lid — logs.rent',
-      company_tags: ['#logs_rent'],
-      tags: ['#logs_rent_trader', isRegister ? 'Nieuwe Registratie' : 'Inloggen'],
+      company: 'Logs.rent',
+      company_tags: ['#logs-rent'],
+      tags: ['#logs-rent', isRegister ? 'Nieuwe Registratie' : 'Inloggen'],
       status: 'active'
     }).catch(() => {});
 

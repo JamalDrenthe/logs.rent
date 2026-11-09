@@ -438,7 +438,7 @@ export default function App() {
       stage: tradeData.type === 'BOD' ? 'proposal' : 'won',
       company_name: selectedAccount.company || 'logs.rent Market',
       probability: tradeData.type === 'BOD' ? 60 : 100,
-      tags: ['#logs_rent', tradeData.type, selectedAccount.platform, selectedAccount.category]
+      tags: ['#logs-rent', tradeData.type, selectedAccount.platform, selectedAccount.category]
     }).catch(() => {});
 
     crmos.logActivity({

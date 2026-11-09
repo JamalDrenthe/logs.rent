@@ -455,6 +455,9 @@ export function CareerTab() {
             last_name: lastName,
             email: applicantEmail.trim(),
             phone: applicantPhone.trim() || undefined,
+            role_applied: applyVacancy.title,
+            deal_model: 'no_cure_no_pay',
+            company: 'Logs.rent',
             role_id: applyVacancy.id,
             role_title: applyVacancy.title,
             skills: [applyVacancy.title, applyVacancy.domain, applicantContractType],
@@ -463,6 +466,7 @@ export function CareerTab() {
             contract_type: applicantContractType,
             hours: applicantHours,
             linkedin_url: applicantLinkedIn.trim() || undefined,
+            tags: ['#logs-rent', '#careers', 'Sollicitant', `#rol_${applyVacancy.id}`, applicantContractType],
             notes: `Sollicitatie voor [${applyVacancy.id}] ${applyVacancy.title}. Motivatie: ${applicantMotivation.trim()}`,
             source: 'logs.rent / Career'
           }),
@@ -471,10 +475,10 @@ export function CareerTab() {
             last_name: lastName,
             email: applicantEmail.trim(),
             phone: applicantPhone.trim() || undefined,
-            company: 'Kandidaat — logs.rent',
-            company_tags: ['#logs_rent', '#sollicitatie'],
-            tags: ['#sollicitant', `#rol_${applyVacancy.id}`, applicantContractType, 'Remote'],
-            notes: `Sollicitant voor ${applyVacancy.title} (${applicantHours}, ${applicantContractType}).`,
+            company: 'Logs.rent',
+            company_tags: ['#logs-rent', '#sollicitatie'],
+            tags: ['#logs-rent', '#sollicitant', `#rol_${applyVacancy.id}`, applicantContractType, 'Remote'],
+            notes: `Sollicitant voor ${applyVacancy.title} (${applicantHours}, ${applicantContractType}). Motivatie: ${applicantMotivation.trim()}`,
             status: 'applicant',
             source: 'logs.rent'
           })

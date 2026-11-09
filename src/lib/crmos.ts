@@ -1,7 +1,9 @@
 /**
- * CRMos REST API Client
- * Bi-directionele integratie met CRMos (https://crmos.one/api/v1)
- * Ecosysteem Authenticatie: crm_live_master_jamaldrenthe_2026_all_ecosystem
+ * CRMos REST API Client — logs.rent integratie
+ * Bi-directionele communicatie met CRMos Cloud API (https://crmos.one/api/v1)
+ *
+ * Dedicated Bedrijfs-API-Key: crm_live_logs_rent_logistics_2026
+ * Bedrijfstag: #logs-rent
  */
 
 export interface CrmosContactUpsert {
@@ -22,26 +24,32 @@ export interface CrmosCandidate {
   last_name?: string;
   email: string;
   phone?: string;
+  role_applied?: string;
+  deal_model?: 'no_cure_no_pay' | 'fixed' | 'commission' | string;
+  company?: string;
   skills?: string[];
   experience_years?: number;
   location?: string;
-  notes?: string;
   contract_type?: string;
   hours?: string;
   role_id?: string;
   role_title?: string;
   linkedin_url?: string;
+  tags?: string[];
+  notes?: string;
   source?: string;
 }
 
 export interface CrmosDeal {
   name: string;
   value: number;
-  stage: 'lead' | 'contacted' | 'proposal' | 'negotiation' | 'won' | 'lost';
+  stage: 'lead' | 'qualified' | 'contacted' | 'proposal' | 'negotiation' | 'won' | 'lost';
   company_name: string;
   contact_id?: string;
+  contact_email?: string;
   probability?: number;
   tags?: string[];
+  notes?: string;
 }
 
 export interface CrmosActivity {
@@ -53,13 +61,25 @@ export interface CrmosActivity {
   performed_by?: string;
 }
 
+export interface CrmosWebhookRegistration {
+  company: string;
+  url: string;
+  events: ('candidate.placed' | 'deal.won' | 'contact.upserted' | string)[];
+  secret: string;
+}
+
 class CrmosClient {
-  private baseUrl: string;
-  private apiKey: string;
+  public readonly baseUrl: string;
+  public readonly apiKey: string;
+  public readonly companyTag = '#logs-rent';
+  public readonly companyName = 'Logs.rent';
 
   constructor() {
     this.baseUrl = (typeof process !== 'undefined' && process.env?.VITE_CRMOS_API_URL) || 'https://crmos.one/api/v1';
-    this.apiKey = (typeof process !== 'undefined' && process.env?.VITE_CRMOS_API_KEY) || 'crm_live_master_jamaldrenthe_2026_all_ecosystem';
+    // Dedicated Logs.rent API key met fallback naar master key
+    this.apiKey =
+      (typeof process !== 'undefined' && process.env?.VITE_CRMOS_API_KEY) ||
+      'crm_live_logs_rent_logistics_2026';
   }
 
   private getHeaders(): Record<string, string> {
@@ -84,7 +104,6 @@ class CrmosClient {
 
       const contentType = response.headers.get('content-type') || '';
       if (!contentType.includes('application/json')) {
-        // Fallback for non-JSON or HTML 404 responses
         return {
           success: response.ok,
           data: undefined,
@@ -114,6 +133,18 @@ class CrmosClient {
   }
 
   /**
+   * 0. HEALTH CHECK
+   * GET /api/v1/health
+   */
+  async healthCheck(): Promise<{ online: boolean; data?: any }> {
+    const res = await this.request('/health', { method: 'GET' });
+    return {
+      online: res.success,
+      data: res.data
+    };
+  }
+
+  /**
    * 1. DATA OPHALEN & REALTIME ZOEKEN
    */
 
@@ -124,10 +155,11 @@ class CrmosClient {
     });
   }
 
-  // Contacten filteren
-  async getContacts(params?: { q?: string; company_tag?: string; tag?: string }) {
+  // Contacten filteren (bijv. op e-mail, company_tag of tag)
+  async getContacts(params?: { q?: string; email?: string; company_tag?: string; tag?: string }) {
     const query = new URLSearchParams();
     if (params?.q) query.append('q', params.q);
+    if (params?.email) query.append('email', params.email);
     if (params?.company_tag) query.append('company_tag', params.company_tag);
     if (params?.tag) query.append('tag', params.tag);
     const qs = query.toString();
@@ -139,6 +171,13 @@ class CrmosClient {
   // Enkel contact op ID
   async getContactById(id: string) {
     return this.request(`/contacts/${encodeURIComponent(id)}`, {
+      method: 'GET'
+    });
+  }
+
+  // VVC Tag lookup
+  async lookupVvcTag(tag: string) {
+    return this.request(`/vvc/lookup?tag=${encodeURIComponent(tag)}`, {
       method: 'GET'
     });
   }
@@ -168,10 +207,13 @@ class CrmosClient {
 
   // A. Contact Inschrijven of Slim Verrijken (Upsert)
   async upsertContact(data: CrmosContactUpsert) {
+    const tags = Array.from(new Set([this.companyTag, ...(data.tags || [])]));
     return this.request('/contacts/upsert', {
       method: 'POST',
       body: JSON.stringify({
         ...data,
+        company: data.company || this.companyName,
+        tags,
         source: data.source || 'logs.rent'
       })
     });
@@ -179,10 +221,13 @@ class CrmosClient {
 
   // B. Nieuw Contact Aanmaken
   async createContact(data: CrmosContactUpsert) {
+    const tags = Array.from(new Set([this.companyTag, ...(data.tags || [])]));
     return this.request('/contacts', {
       method: 'POST',
       body: JSON.stringify({
         ...data,
+        company: data.company || this.companyName,
+        tags,
         source: data.source || 'logs.rent'
       })
     });
@@ -200,7 +245,10 @@ class CrmosClient {
   async createDeal(deal: CrmosDeal) {
     return this.request('/deals', {
       method: 'POST',
-      body: JSON.stringify(deal)
+      body: JSON.stringify({
+        ...deal,
+        company_name: deal.company_name || 'logs-rent'
+      })
     });
   }
 
@@ -215,14 +263,27 @@ class CrmosClient {
     });
   }
 
-  // F. Sollicitant Inschrijven
+  // F. Sollicitant Inschrijven (No Cure No Pay funnel & Contact sync)
   async registerCandidate(candidate: CrmosCandidate) {
+    const tags = Array.from(new Set([this.companyTag, '#careers', 'Sollicitant', ...(candidate.tags || [])]));
     return this.request('/candidates', {
       method: 'POST',
       body: JSON.stringify({
         ...candidate,
+        company: candidate.company || this.companyName,
+        role_applied: candidate.role_applied || candidate.role_title || 'Remote Professional',
+        deal_model: candidate.deal_model || 'no_cure_no_pay',
+        tags,
         source: candidate.source || 'logs.rent / Career'
       })
+    });
+  }
+
+  // G. Webhook Registratie
+  async registerWebhook(webhook: CrmosWebhookRegistration) {
+    return this.request('/webhooks', {
+      method: 'POST',
+      body: JSON.stringify(webhook)
     });
   }
 }

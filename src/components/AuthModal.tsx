@@ -37,23 +37,13 @@ export function AuthModal({ isOpen, onClose, onLoginSuccess, onLogout, currentUs
         first_name: result.user.displayName?.split(' ')[0] || userEmail.split('@')[0],
         last_name: result.user.displayName?.split(' ').slice(1).join(' ') || '',
         email: userEmail,
-        company: 'Geregistreerd Lid — logs.rent',
-        company_tags: ['#logs_rent'],
-        tags: ['#logs_rent_trader', 'Google OAuth Lid'],
+        company: 'Logs.rent',
+        company_tags: ['#logs-rent'],
+        tags: ['#logs-rent', 'Google OAuth Lid'],
         status: 'active'
       }).catch(() => {});
 
-      // Sync to CRMos
-    crmos.upsertContact({
-      first_name: cleanEmail.split('@')[0],
-      email: cleanEmail,
-      company: 'Geregistreerd Lid — logs.rent',
-      company_tags: ['#logs_rent'],
-      tags: ['#logs_rent_trader', isRegister ? 'Nieuwe Registratie' : 'Inloggen'],
-      status: 'active'
-    }).catch(() => {});
-
-    setSuccess(true);
+      setSuccess(true);
       setTimeout(() => {
         onLoginSuccess(userEmail);
         setSuccess(false);
@@ -101,9 +91,9 @@ export function AuthModal({ isOpen, onClose, onLoginSuccess, onLogout, currentUs
     crmos.upsertContact({
       first_name: cleanEmail.split('@')[0],
       email: cleanEmail,
-      company: 'Geregistreerd Lid — logs.rent',
-      company_tags: ['#logs_rent'],
-      tags: ['#logs_rent_trader', isRegister ? 'Nieuwe Registratie' : 'Inloggen'],
+      company: 'Logs.rent',
+      company_tags: ['#logs-rent'],
+      tags: ['#logs-rent', isRegister ? 'Nieuwe Registratie' : 'Inloggen'],
       status: 'active'
     }).catch(() => {});
 
