@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense } from 'react';
+import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import {
   INITIAL_ACCOUNTS,
   INITIAL_ORDERBOOK_ASKS,
@@ -74,7 +74,9 @@ import {
   Briefcase,
   Moon,
   Sun,
-  Languages
+  Languages,
+  Menu,
+  X
 } from 'lucide-react';
 
 function loadFromStorage<T>(key: string, fallback: T): T {
@@ -99,6 +101,29 @@ export default function App() {
 
   // State management with localStorage persistence
   const [activeTab, setActiveTab] = useState<string>('home');
+  const [headerMenuOpen, setHeaderMenuOpen] = useState(false);
+  const headerMenu = useRef<HTMLDivElement>(null);
+  const headerTrigger = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!headerMenuOpen) return;
+    const dismissOutside = (event: PointerEvent | FocusEvent) => {
+      if (event.target instanceof Node && !headerMenu.current?.contains(event.target)) setHeaderMenuOpen(false);
+    };
+    const dismissWithEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      setHeaderMenuOpen(false);
+      headerTrigger.current?.focus();
+    };
+    document.addEventListener('pointerdown', dismissOutside);
+    document.addEventListener('focusin', dismissOutside);
+    document.addEventListener('keydown', dismissWithEscape);
+    return () => {
+      document.removeEventListener('pointerdown', dismissOutside);
+      document.removeEventListener('focusin', dismissOutside);
+      document.removeEventListener('keydown', dismissWithEscape);
+    };
+  }, [headerMenuOpen]);
   const [accounts, setAccounts] = useState<AccountListing[]>(() =>
     loadFromStorage('logs-rent-accounts-v3', INITIAL_ACCOUNTS)
   );
@@ -732,234 +757,180 @@ export default function App() {
             </div>
           </div>
 
-          {/* Navigation Tabs bar */}
-          <nav className="hidden min-w-0 flex-1 items-center justify-center gap-1 overflow-hidden text-xs font-mono 2xl:flex">
-            {navTabs.filter((tab) => visibleTabKeys.includes(tab.key)).map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeTab === tab.key;
-              const isAdminTab = tab.key === 'admin';
-              return (
-                <button
-                  key={tab.key}
-                  onClick={() => setActiveTab(tab.key)}
-                  className={`px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 whitespace-nowrap ${
-                    isActive
-                      ? tab.key === 'home'
-                        ? 'text-white bg-slate-800 border border-slate-700 font-bold shadow-sm'
-                        : tab.key === 'logs'
-                        ? 'text-cyan-400 bg-slate-800 border border-slate-700 font-bold shadow-sm'
-                        : isAdminTab
-                        ? 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 font-bold shadow-sm'
-                        : 'text-emerald-400 bg-slate-800 border border-slate-700 font-bold shadow-sm'
-                      : isAdminTab
-                      ? 'text-emerald-400/80 hover:text-emerald-300 hover:bg-emerald-500/10'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{tab.label}</span>
-                  {isAdminTab && (
-                    <span className="bg-emerald-500/20 text-emerald-400 text-[9px] px-1 py-0.5 rounded font-mono font-bold leading-none">
-                      PRO
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Actions: Handelskassa Wallet Module & Account Noteren */}
-          <div className="ml-auto flex items-center justify-end gap-1.5 shrink-0 sm:gap-2.5">
-            {/* If Visitor: Show Inloggen and Registreren buttons */}
-            {userRole === 'visitor' ? (
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <button
-                  onClick={() => {
-                    setAuthModalMode('login');
-                    setIsAuthOpen(true);
-                  }}
-                  className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5 font-mono text-xs cursor-pointer"
-                  title={copy.login}
-                >
-                  <User className="w-3.5 h-3.5 text-slate-400" />
-                  <span>{copy.login}</span>
-                </button>
-                <button
-                  onClick={() => {
-                    setAuthModalMode('register');
-                    setIsAuthOpen(true);
-                  }}
-                  className="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition flex items-center gap-1.5 font-mono text-xs shadow-md shadow-emerald-500/20 cursor-pointer"
-                  title={copy.register}
-                >
-                  <UserPlus className="w-3.5 h-3.5" />
-                  <span>{copy.register}</span>
-                </button>
-              </div>
-            ) : (
-              /* If Trader or Admin: Show Handelskassa, Noteren, Account Centrum, and Log uit */
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <div
-                  onClick={() => setIsWalletOpen(true)}
-                  className="hidden md:flex items-center gap-2 bg-[#0F172A] hover:bg-slate-800 border border-slate-700/80 px-3 py-1.5 rounded-xl cursor-pointer transition shadow-sm group"
-                  title="Klik voor storting of opname uit de Handelskassa"
-                >
-                  <div className="text-right font-mono">
-                    <span className="text-[9px] text-slate-400 block leading-none">
-                      {copy.wallet}
-                    </span>
-                    <span className="text-xs font-bold text-emerald-400">
-                      € {userBalance.toLocaleString('nl-NL')},00
-                    </span>
+          <div className="relative shrink-0" ref={headerMenu}>
+            <button type="button" ref={headerTrigger} aria-expanded={headerMenuOpen} aria-controls="header-navigation"
+              aria-label={language === 'nl' ? 'Navigatiemenu' : 'Navigation menu'}
+              onClick={() => setHeaderMenuOpen(open => !open)}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-slate-700 bg-[#0F172A] text-slate-100 hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400"
+            >
+              {headerMenuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+            </button>
+            <div id="header-navigation" hidden={!headerMenuOpen}
+              className="absolute right-0 top-full mt-2 max-h-[75dvh] w-[min(22rem,calc(100vw-1.5rem))] overflow-y-auto rounded-2xl border border-slate-700 bg-[#0F172A] p-3 shadow-xl"
+            >
+              {/* Navigation Tabs bar */}
+              <nav aria-label={language === 'nl' ? 'Hoofdnavigatie' : 'Main navigation'} className="grid gap-1 min-w-0 text-xs font-mono">
+                {navTabs.filter((tab) => visibleTabKeys.includes(tab.key)).map((tab) => {
+                  const Icon = tab.icon;
+                  const isActive = activeTab === tab.key;
+                  const isAdminTab = tab.key === 'admin';
+                  return (
+                    <button
+                      key={tab.key}
+                      aria-current={isActive ? 'page' : undefined}
+                      onClick={() => {
+                        setActiveTab(tab.key);
+                        setHeaderMenuOpen(false);
+                        headerTrigger.current?.focus();
+                      }}
+                      className={`px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 whitespace-nowrap ${
+                        isActive
+                          ? tab.key === 'home'
+                            ? 'text-white bg-slate-800 border border-slate-700 font-bold shadow-sm'
+                            : tab.key === 'logs'
+                            ? 'text-cyan-400 bg-slate-800 border border-slate-700 font-bold shadow-sm'
+                            : isAdminTab
+                            ? 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 font-bold shadow-sm'
+                            : 'text-emerald-400 bg-slate-800 border border-slate-700 font-bold shadow-sm'
+                          : isAdminTab
+                          ? 'text-emerald-400/80 hover:text-emerald-300 hover:bg-emerald-500/10'
+                          : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      <span>{tab.label}</span>
+                      {isAdminTab && (
+                        <span className="bg-emerald-500/20 text-emerald-400 text-[9px] px-1 py-0.5 rounded font-mono font-bold leading-none">
+                          PRO
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </nav>
+    
+              {/* Actions: Handelskassa Wallet Module & Account Noteren */}
+              <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-700 pt-3">
+                {/* If Visitor: Show Inloggen and Registreren buttons */}
+                {userRole === 'visitor' ? (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      onClick={() => {
+                        setAuthModalMode('login');
+                        setHeaderMenuOpen(false);
+                        setIsAuthOpen(true);
+                      }}
+                      className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5 font-mono text-xs cursor-pointer"
+                      title={copy.login}
+                    >
+                      <User className="w-3.5 h-3.5 text-slate-400" />
+                      <span>{copy.login}</span>
+                    </button>
+                    <button
+                      onClick={() => {
+                        setAuthModalMode('register');
+                        setHeaderMenuOpen(false);
+                        setIsAuthOpen(true);
+                      }}
+                      className="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition flex items-center gap-1.5 font-mono text-xs shadow-md shadow-emerald-500/20 cursor-pointer"
+                      title={copy.register}
+                    >
+                      <UserPlus className="w-3.5 h-3.5" />
+                      <span>{copy.register}</span>
+                    </button>
                   </div>
-                  <div className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs group-hover:scale-110 transition-transform">
-                    <Plus className="w-3.5 h-3.5" />
+                ) : (
+                  /* If Trader or Admin: Show Handelskassa, Noteren, Account Centrum, and Log uit */
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => { setHeaderMenuOpen(false); setIsWalletOpen(true); }}
+                      className="inline-flex items-center gap-2 bg-[#0F172A] hover:bg-slate-800 border border-slate-700/80 px-3 py-1.5 rounded-xl cursor-pointer transition shadow-sm group"
+                      title="Klik voor storting of opname uit de Handelskassa"
+                    >
+                      <div className="text-right font-mono">
+                        <span className="text-[9px] text-slate-400 block leading-none">
+                          {copy.wallet}
+                        </span>
+                        <span className="text-xs font-bold text-emerald-400">
+                          € {userBalance.toLocaleString('nl-NL')},00
+                        </span>
+                      </div>
+                      <div className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs group-hover:scale-110 transition-transform">
+                        <Plus className="w-3.5 h-3.5" />
+                      </div>
+                    </button>
+    
+                    <button
+                      onClick={() => { setHeaderMenuOpen(false); handleOpenListing(); }}
+                      className="inline-flex bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-xl transition items-center gap-1.5 shadow-lg shadow-emerald-500/20 font-mono"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>{copy.list}</span>
+                    </button>
+    
+                    <button
+                      onClick={() => {
+                        setHeaderMenuOpen(false);
+                        headerTrigger.current?.focus();
+                        setAccountCenterSection('overview');
+                        setActiveTab('portfolio');
+                      }}
+                      className={`text-xs px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 font-mono border ${
+                        activeTab === 'portfolio'
+                          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 font-bold'
+                          : userRole === 'admin'
+                          ? 'bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border-emerald-500/30 font-bold'
+                          : 'bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border-cyan-500/30 font-bold'
+                      }`}
+                      title="Open Account Centrum"
+                    >
+                      {userRole === 'admin' ? (
+                        <ShieldAlert className="w-3.5 h-3.5 text-emerald-400" />
+                      ) : (
+                        <User className="w-3.5 h-3.5 text-cyan-400" />
+                      )}
+                      <span>
+                        {userRole === 'admin' ? 'Admin' : 'Account'}
+                      </span>
+                    </button>
+    
+                    <button
+                      onClick={() => { setHeaderMenuOpen(false); void handleLogout(); }}
+                      className="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition flex items-center gap-1.5 font-mono text-xs font-bold cursor-pointer"
+                      title={copy.logout}
+                    >
+                      <LogOut className="w-3.5 h-3.5" />
+                      <span>{copy.logout}</span>
+                    </button>
                   </div>
-                </div>
-
+                )}
                 <button
-                  onClick={handleOpenListing}
-                  className="hidden sm:flex bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-xl transition items-center gap-1.5 shadow-lg shadow-emerald-500/20 font-mono"
+                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                  className="bg-[#0F172A] hover:bg-slate-800 text-slate-300 border border-slate-700 p-2 rounded-xl transition"
+                  aria-label={copy.theme}
+                  title={copy.theme}
                 >
-                  <Plus className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">{copy.list}</span>
-                </button>
-
-                <button
-                  onClick={() => {
-                    setAccountCenterSection('overview');
-                    setActiveTab('portfolio');
-                  }}
-                  className={`text-xs px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 font-mono border ${
-                    activeTab === 'portfolio'
-                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 font-bold'
-                      : userRole === 'admin'
-                      ? 'bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border-emerald-500/30 font-bold'
-                      : 'bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border-cyan-500/30 font-bold'
-                  }`}
-                  title="Open Account Centrum"
-                >
-                  {userRole === 'admin' ? (
-                    <ShieldAlert className="w-3.5 h-3.5 text-emerald-400" />
+                  {theme === 'dark' ? (
+                    <Sun className="w-3.5 h-3.5 text-amber-300" />
                   ) : (
-                    <User className="w-3.5 h-3.5 text-cyan-400" />
+                    <Moon className="w-3.5 h-3.5 text-indigo-500" />
                   )}
-                  <span className="hidden sm:inline">
-                    {userRole === 'admin' ? 'Admin' : 'Account'}
-                  </span>
                 </button>
-
                 <button
-                  onClick={handleLogout}
-                  className="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition flex items-center gap-1.5 font-mono text-xs font-bold cursor-pointer"
-                  title={copy.logout}
+                  onClick={() => setLanguage(language === 'nl' ? 'en' : 'nl')}
+                  className="bg-[#0F172A] hover:bg-slate-800 text-slate-300 border border-slate-700 px-2.5 py-2 rounded-xl transition flex items-center gap-1.5 font-mono text-[10px]"
+                  aria-label={`Switch to ${language === 'nl' ? 'English' : 'Nederlands'}`}
+                  title={language === 'nl' ? 'English' : 'Nederlands'}
                 >
-                  <LogOut className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">{copy.logout}</span>
+                  <Languages className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>{language.toUpperCase()}</span>
                 </button>
               </div>
-            )}
-            <button
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="bg-[#0F172A] hover:bg-slate-800 text-slate-300 border border-slate-700 p-2 rounded-xl transition"
-              aria-label={copy.theme}
-              title={copy.theme}
-            >
-              {theme === 'dark' ? (
-                <Sun className="w-3.5 h-3.5 text-amber-300" />
-              ) : (
-                <Moon className="w-3.5 h-3.5 text-indigo-500" />
-              )}
-            </button>
-            <button
-              onClick={() => setLanguage(language === 'nl' ? 'en' : 'nl')}
-              className="bg-[#0F172A] hover:bg-slate-800 text-slate-300 border border-slate-700 px-2.5 py-2 rounded-xl transition flex items-center gap-1.5 font-mono text-[10px]"
-              aria-label={`Switch to ${language === 'nl' ? 'English' : 'Nederlands'}`}
-              title={language === 'nl' ? 'English' : 'Nederlands'}
-            >
-              <Languages className="w-3.5 h-3.5 text-cyan-400" />
-              <span>{language.toUpperCase()}</span>
-            </button>
+            </div>
           </div>
         </div>
       </header>
-
-      {/* Mobile Horizontal Navigation Tabs */}
-      <div className="2xl:hidden bg-[#0F172A] border-b border-slate-800 px-3 py-2.5 overflow-x-auto scrollbar-none flex flex-nowrap items-center justify-start gap-1 text-xs font-mono">
-        {navTabs.filter((tab) => visibleTabKeys.includes(tab.key)).map((tab) => {
-          const Icon = tab.icon;
-          const isActive = activeTab === tab.key;
-          const isAdminTab = tab.key === 'admin';
-          return (
-            <button
-              key={tab.key}
-              onClick={() => setActiveTab(tab.key)}
-              className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition flex items-center gap-1.5 ${
-                isActive
-                  ? tab.key === 'home'
-                    ? 'text-white bg-slate-800 font-bold border border-slate-700'
-                    : tab.key === 'logs'
-                    ? 'text-cyan-400 bg-slate-800 font-bold border border-slate-700'
-                    : isAdminTab
-                    ? 'text-emerald-400 bg-emerald-500/10 font-bold border border-emerald-500/30'
-                    : 'text-emerald-400 bg-slate-800 font-bold border border-slate-700'
-                  : isAdminTab
-                  ? 'text-emerald-400/80'
-                  : 'text-slate-400'
-              }`}
-            >
-              <Icon className="w-3.5 h-3.5" />
-              <span>{tab.label}</span>
-            </button>
-          );
-        })}
-
-        {/* Mobile Extra Action: Inloggen/Registreren or Log uit */}
-        {userRole === 'visitor' ? (
-          <>
-            <button
-              onClick={() => {
-                setAuthModalMode('login');
-                setIsAuthOpen(true);
-              }}
-              className="px-2.5 py-1.5 rounded-lg whitespace-nowrap bg-slate-800 text-slate-300 border border-slate-700 flex items-center gap-1"
-            >
-              <User className="w-3 h-3" />
-              <span>Inloggen</span>
-            </button>
-            <button
-              onClick={() => {
-                setAuthModalMode('register');
-                setIsAuthOpen(true);
-              }}
-              className="px-2.5 py-1.5 rounded-lg whitespace-nowrap bg-emerald-500 text-slate-950 font-bold flex items-center gap-1"
-            >
-              <UserPlus className="w-3 h-3" />
-              <span>Registreren</span>
-            </button>
-          </>
-        ) : (
-          <>
-            <button
-              onClick={() => {
-                setAccountCenterSection('overview');
-                setActiveTab('portfolio');
-              }}
-              className="px-2.5 py-1.5 rounded-lg whitespace-nowrap bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 flex items-center gap-1"
-            >
-              <LayoutDashboard className="w-3 h-3" />
-              <span>Account</span>
-            </button>
-            <button
-              onClick={handleLogout}
-              className="px-2.5 py-1.5 rounded-lg whitespace-nowrap bg-rose-500/10 text-rose-400 border border-rose-500/30 flex items-center gap-1 font-bold"
-            >
-              <LogOut className="w-3 h-3" />
-              <span>Log uit</span>
-            </button>
-          </>
-        )}
-      </div>
 
       {/* Main Content View Switcher */}
       <main className="flex-grow max-w-7xl w-full min-w-0 mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
