@@ -1023,7 +1023,10 @@ export default function App() {
             language={language}
             userRole={userRole}
             currentUser={currentUser}
-            onOpenAuthModal={() => setIsAuthOpen(true)}
+            onOpenAuthModal={(mode = 'login') => {
+              setAuthModalMode(mode);
+              setIsAuthOpen(true);
+            }}
           />
         )}
 
@@ -1074,7 +1077,10 @@ export default function App() {
             onOpenWalletModal={() => setIsWalletOpen(true)}
             onToggleAccountStatus={handleTogglePortfolioStatus}
             userRole={userRole}
-            onOpenAuthModal={() => setIsAuthOpen(true)}
+            onOpenAuthModal={(mode = 'login') => {
+              setAuthModalMode(mode);
+              setIsAuthOpen(true);
+            }}
             onOpenHandoffModal={() => setIsHandoffOpen(true)}
             onOpenDisputeModal={(accId) => {
               setDisputePrefillId(accId);

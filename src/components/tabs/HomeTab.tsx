@@ -44,7 +44,7 @@ interface HomeTabProps {
   language: 'nl' | 'en';
   userRole?: UserRole;
   currentUser?: string | null;
-  onOpenAuthModal?: () => void;
+  onOpenAuthModal?: (mode?: 'login' | 'register') => void;
 }
 
 export function HomeTab({
@@ -253,8 +253,9 @@ export function HomeTab({
 
               {userRole === 'visitor' ? (
                 <button
-                  onClick={onOpenAuthModal}
-                  className="px-5 py-3.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-emerald-400 border border-emerald-500/30 font-bold text-sm transition flex items-center gap-2 shadow-md shadow-emerald-500/10"
+                  type="button"
+                  onClick={() => onOpenAuthModal?.('register')}
+                  className="px-5 py-3.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-emerald-400 border border-emerald-500/30 font-bold text-sm transition flex items-center gap-2 shadow-md shadow-emerald-500/10 cursor-pointer"
                 >
                   <User className="w-4 h-4 text-emerald-400" />
                   <span>{isNl ? 'Start als Handelaar' : 'Join as Trader'}</span>

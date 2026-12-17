@@ -157,8 +157,23 @@ export function AuthForm({ initialMode = 'login', onAuthSuccess, compact = false
     e.preventDefault();
     setError(null);
 
-    if (usernameStatus !== 'available') {
-      setError('Kies eerst een beschikbare gebruikersnaam.');
+    let currentUsernameStatus = usernameStatus;
+    if (currentUsernameStatus === 'idle' || currentUsernameStatus === 'checking') {
+      const check = await checkUsernameAvailability(username);
+      if (check.available) {
+        setUsernameStatus('available');
+        setUsernameMessage(`@${check.normalized} is beschikbaar!`);
+        currentUsernameStatus = 'available';
+      } else {
+        setUsernameStatus('unavailable');
+        setUsernameMessage(check.error || 'Gebruikersnaam is niet beschikbaar.');
+        setError(check.error || 'Kies eerst een beschikbare gebruikersnaam.');
+        return;
+      }
+    }
+
+    if (currentUsernameStatus !== 'available') {
+      setError(usernameMessage || 'Kies eerst een beschikbare gebruikersnaam.');
       return;
     }
     if (!fullName.trim()) {
@@ -572,9 +587,16 @@ export function AuthForm({ initialMode = 'login', onAuthSuccess, compact = false
             </span>
           </label>
 
+          {error && (
+            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-mono flex items-start gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>{error}</span>
+            </div>
+          )}
+
           <button
             type="submit"
-            disabled={loading || usernameStatus === 'checking'}
+            disabled={loading}
             className="w-full bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 text-slate-950 font-bold py-2.5 rounded-xl transition shadow-lg shadow-emerald-500/20 text-xs cursor-pointer flex items-center justify-center gap-2"
           >
             {loading && <Loader2 className="w-4 h-4 animate-spin" />}
