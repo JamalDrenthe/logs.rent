@@ -25,6 +25,7 @@ import {
   Wallet,
   User,
   Building2,
+  LayoutDashboard,
   Share2,
   Megaphone,
   Gamepad2,

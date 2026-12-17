@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, FormEvent } from 'react';
 import { crmos } from '../../lib/crmos';
 import {
   Briefcase,
@@ -438,7 +438,7 @@ export function CareerTab() {
     return matchesCategory && matchesSearch;
   });
 
-  const handleApplySubmit = async (e: React.FormEvent) => {
+  const handleApplySubmit = async (e: FormEvent) => {
     e.preventDefault();
     setIsSubmitted(true);
 

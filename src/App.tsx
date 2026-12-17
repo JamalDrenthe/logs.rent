@@ -29,6 +29,12 @@ import { AuthModal } from './components/AuthModal';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { auth } from './lib/firebase';
 import { crmos } from './lib/crmos';
+import {
+  FirestoreUserDoc,
+  getUserDoc,
+  isAdminEmail,
+  isAllowedGoogleEmail
+} from './lib/authService';
 
 import { HomeTab } from './components/tabs/HomeTab';
 import { BeursTab } from './components/tabs/BeursTab';
@@ -152,6 +158,7 @@ export default function App() {
     loadFromStorage('logs-rent-yield', 285.0)
   );
   const [currentUser, setCurrentUser] = useState<string | null>(() => auth.currentUser?.email ?? null);
+  const [currentUserDoc, setCurrentUserDoc] = useState<FirestoreUserDoc | null>(null);
   const [disputePrefillId, setDisputePrefillId] = useState<number | null>(null);
   const [disputeAutoOpen, setDisputeAutoOpen] = useState<boolean>(false);
   const [accountCenterSection, setAccountCenterSection] = useState<AccountCenterSection>('overview');
@@ -159,7 +166,7 @@ export default function App() {
   const userRole: UserRole =
     !currentUser
       ? 'visitor'
-      : (currentUser === 'info@logs.rent' || currentUser === 'info@jamaldrenthe.com')
+      : isAdminEmail(currentUser)
       ? 'admin'
       : 'trader';
 
@@ -194,11 +201,80 @@ export default function App() {
   };
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user?.email) {
-        setCurrentUser(user.email);
-      } else {
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      if (!user?.email) {
         setCurrentUser(null);
+        setCurrentUserDoc(null);
+        return;
+      }
+
+      const emailLower = user.email.toLowerCase();
+
+      if (isAdminEmail(emailLower)) {
+        setCurrentUser(emailLower);
+        try {
+          const docData = await getUserDoc(user.uid);
+          setCurrentUserDoc(
+            docData || {
+              uid: user.uid,
+              username: 'admin_jamal',
+              displayName: user.displayName || 'Jamal Drenthe (Admin)',
+              email: emailLower,
+              role: 'admin',
+              status: 'approved',
+              authProvider: 'google'
+            }
+          );
+        } catch {
+          setCurrentUserDoc({
+            uid: user.uid,
+            username: 'admin_jamal',
+            displayName: user.displayName || 'Jamal Drenthe (Admin)',
+            email: emailLower,
+            role: 'admin',
+            status: 'approved',
+            authProvider: 'google'
+          });
+        }
+        return;
+      }
+
+      try {
+        const docData = await getUserDoc(user.uid);
+        if (docData && docData.status === 'approved') {
+          setCurrentUser(emailLower);
+          setCurrentUserDoc(docData);
+          setUserProfile((prev) => ({
+            ...prev,
+            fullName: docData.displayName || prev.fullName,
+            email: docData.email || prev.email,
+            company: docData.companyName || prev.company
+          }));
+        } else if (isAllowedGoogleEmail(emailLower)) {
+          setCurrentUser(emailLower);
+          setCurrentUserDoc({
+            uid: user.uid,
+            username: 'blxckwaxabi',
+            displayName: user.displayName || 'Test Handelaar',
+            email: emailLower,
+            role: 'trader',
+            status: 'approved',
+            authProvider: 'google'
+          });
+        } else {
+          // Unapproved or unregistered user must not remain signed in
+          await signOut(auth).catch(() => {});
+          setCurrentUser(null);
+          setCurrentUserDoc(null);
+        }
+      } catch (err) {
+        console.error('Auth state verification error:', err);
+        if (isAllowedGoogleEmail(emailLower)) {
+          setCurrentUser(emailLower);
+        } else {
+          setCurrentUser(null);
+          setCurrentUserDoc(null);
+        }
       }
     });
     return () => unsubscribe();
@@ -859,64 +935,44 @@ export default function App() {
                 </button>
               </div>
 
-              {/* Dynamic Role Selector Pill */}
+              {/* Active Session Status & Quick Role Info */}
               <div className="mt-3 flex flex-col gap-2 border-t border-slate-700 pt-3 text-[11px] font-mono">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-slate-500 uppercase font-bold text-[10px] tracking-wider">Rol:</span>
-                  <div className="inline-flex flex-1 justify-between rounded-xl bg-slate-900 border border-slate-800 p-0.5">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setCurrentUser(null);
-                        triggerToast('Weergave: Bezoeker (Gast)');
-                        if (activeTab === 'portfolio' || activeTab === 'admin') {
-                          setActiveTab('home');
-                        }
-                      }}
-                      className={`flex-1 px-2 py-1 rounded-lg transition flex items-center justify-center gap-1 ${
-                        userRole === 'visitor'
-                          ? 'bg-slate-800 text-white font-bold border border-slate-700 shadow-sm'
-                          : 'text-slate-400 hover:text-white'
-                      }`}
-                      title="Bekijk hoe een anonieme bezoeker logs.rent ervaart"
-                    >
-                      <Eye className="w-3 h-3 text-cyan-400" />
-                      <span>Bezoeker</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setCurrentUser('trader_pro@logs.rent');
-                        triggerToast('Weergave: Handelaar (trader_pro@logs.rent)');
-                      }}
-                      className={`flex-1 px-2 py-1 rounded-lg transition flex items-center justify-center gap-1 ${
-                        userRole === 'trader'
-                          ? 'bg-cyan-500/20 text-cyan-300 font-bold border border-cyan-500/40 shadow-sm'
-                          : 'text-slate-400 hover:text-white'
-                      }`}
-                      title="Bekijk hoe een actieve handelaar logs.rent ervaart"
-                    >
-                      <Wallet className="w-3 h-3 text-cyan-400" />
-                      <span>Handelaar</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setCurrentUser('info@logs.rent');
-                        triggerToast('Weergave: Platform Admin (info@logs.rent)');
-                      }}
-                      className={`flex-1 px-2 py-1 rounded-lg transition flex items-center justify-center gap-1 ${
-                        userRole === 'admin'
-                          ? 'bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/40 shadow-sm'
-                          : 'text-slate-400 hover:text-white'
-                      }`}
-                      title="Bekijk hoe platform admin logs.rent ervaart"
-                    >
-                      <ShieldAlert className="w-3 h-3 text-emerald-400" />
-                      <span>Admin</span>
-                    </button>
+                {userRole !== 'visitor' ? (
+                  <div className="p-2.5 rounded-xl bg-[#080C14] border border-slate-800 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-slate-400 truncate">
+                        {currentUserDoc?.username ? `@${currentUserDoc.username}` : currentUser}
+                      </span>
+                      <span
+                        className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
+                          userRole === 'admin'
+                            ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
+                            : 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40'
+                        }`}
+                      >
+                        {userRole === 'admin' ? 'ADMIN' : 'HANDELAAR'}
+                      </span>
+                    </div>
+                    {userRole === 'admin' && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setHeaderMenuOpen(false);
+                          headerTrigger.current?.focus();
+                          setActiveTab('admin');
+                        }}
+                        className="w-full py-1.5 px-2.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 font-bold transition flex items-center justify-center gap-1.5 cursor-pointer"
+                      >
+                        <ShieldAlert className="w-3.5 h-3.5" />
+                        <span>Open Admin Dashboard</span>
+                      </button>
+                    )}
                   </div>
-                </div>
+                ) : (
+                  <div className="px-2.5 py-2 rounded-xl bg-[#080C14] border border-slate-800 text-[10px] text-slate-400 text-center">
+                    Niet ingelogd • Meld je aan als handelaar
+                  </div>
+                )}
 
                 {userRole !== 'visitor' && userProfile.iban && (
                   <button
@@ -1039,11 +1095,12 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'admin' && (
+        {activeTab === 'admin' && isAdmin && (
           <AdminTab
             accounts={accounts}
             disputes={disputes}
             userBalance={userBalance}
+            currentAdminEmail={currentUser}
             onResolveDispute={handleResolveDispute}
             onOpenListingModal={handleOpenListing}
             language={language}
@@ -1075,11 +1132,13 @@ export default function App() {
         {activeTab === 'login' && (
           <AuthTab
             initialMode="login"
-            onLoginSuccess={(userEmail) => {
+            onLoginSuccess={(userEmail, userDoc) => {
               setCurrentUser(userEmail);
-              triggerToast(`Welkom terug, ${userEmail}`);
+              if (userDoc) setCurrentUserDoc(userDoc);
+              triggerToast(`Welkom terug, ${userDoc?.username ? `@${userDoc.username}` : userEmail}`);
             }}
             currentUser={currentUser}
+            currentUserDoc={currentUserDoc}
             onNavigate={setActiveTab}
           />
         )}
@@ -1087,11 +1146,13 @@ export default function App() {
         {activeTab === 'register' && (
           <AuthTab
             initialMode="register"
-            onLoginSuccess={(userEmail) => {
+            onLoginSuccess={(userEmail, userDoc) => {
               setCurrentUser(userEmail);
+              if (userDoc) setCurrentUserDoc(userDoc);
               triggerToast('Account succesvol aangemaakt');
             }}
             currentUser={currentUser}
+            currentUserDoc={currentUserDoc}
             onNavigate={setActiveTab}
           />
         )}
@@ -1239,12 +1300,23 @@ export default function App() {
       <AuthModal
         isOpen={isAuthOpen}
         onClose={() => setIsAuthOpen(false)}
-        onLoginSuccess={(email) => {
+        onLoginSuccess={(email, userDoc) => {
           setCurrentUser(email);
-          triggerToast(`Ingelogd als ${email}${(email === 'info@logs.rent' || email === 'info@jamaldrenthe.com') ? ' (Admin)' : ''}`);
+          if (userDoc) setCurrentUserDoc(userDoc);
+          triggerToast(
+            `Ingelogd als ${userDoc?.username ? `@${userDoc.username}` : email}${
+              isAdminEmail(email) ? ' (Admin)' : ''
+            }`
+          );
+          if (isAdminEmail(email)) {
+            setActiveTab('admin');
+          } else {
+            setActiveTab('portfolio');
+          }
         }}
         onLogout={handleLogout}
         currentUser={currentUser}
+        currentUserDoc={currentUserDoc}
         initialMode={authModalMode}
       />
 
