@@ -189,7 +189,7 @@ export function WalletModal({
           </div>
           <div className="flex items-center justify-center gap-2 text-[11px] font-mono text-slate-400 mt-2">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Escrow Guaranteed • Instant Verwerkt via SEPA</span>
+            <span>Kluisbeveiligd • Instant Verwerkt via SEPA</span>
           </div>
         </div>
 
@@ -297,8 +297,8 @@ export function WalletModal({
               >
                 <option value="iDEAL (Direct via Rabobank/ING)">iDEAL (Direct via ING, Rabobank, ABN AMRO)</option>
                 <option value="Bancontact Payconiq">Bancontact / Payconiq (België)</option>
-                <option value="USDT TRC20 Crypto Escrow">USDT (TRC20 / Instant Crypto)</option>
-                <option value="Bitcoin (BTC Escrow Vault)">Bitcoin (BTC Escrow Vault)</option>
+                <option value="USDT TRC20 Crypto Vault">USDT (TRC20 / Instant Crypto)</option>
+                <option value="Bitcoin (BTC Vault)">Bitcoin (BTC Kluis)</option>
                 <option value="Creditcard (Visa / Mastercard)">Creditcard (Visa, Mastercard, AMEX)</option>
                 <option value="SEPA Bankoverschrijving (IBAN)">SEPA Bankoverschrijving (IBAN)</option>
               </select>

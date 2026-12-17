@@ -20,8 +20,8 @@ export function FaqTab() {
     {
       id: 'faq1',
       category: 'escrow',
-      question: 'Hoe beschermt de Logs Rent escrow borgsom mijn aankoop of huurperiode?',
-      answer: 'Bij elke transactie reserveert ons platform automatisch een escrow borgsom. Deze borg blijft veilig vergrendeld op een geblokkeerde tussenrekening totdat de huurperiode zonder incidenten is afgerond of de koper de volledige overdracht heeft goedgekeurd. Mocht het account tussentijds geblokkeerd raken, dan keert de escrow desk de volledige borg direct terug naar uw handelskassa.'
+      question: 'Hoe beschermt de Logs Rent zekerheidsborg mijn aankoop of huurperiode?',
+      answer: 'Bij elke transactie reserveert ons platform automatisch een zekerheidsborg. Deze borg blijft veilig vergrendeld op een geblokkeerde tussenrekening totdat de huurperiode zonder incidenten is afgerond of de koper de volledige overdracht heeft goedgekeurd. Mocht het account tussentijds geblokkeerd raken, dan keert onze dispuutdesk de volledige borg direct terug naar uw handelskassa.'
     },
     {
       id: 'faq2',
@@ -81,7 +81,7 @@ export function FaqTab() {
 
   const categories = [
     { key: 'all', label: 'Alle Onderwerpen' },
-    { key: 'escrow', label: 'Escrow en Borgsom' },
+    { key: 'escrow', label: 'Zekerheidsborg & Garantie' },
     { key: 'veiligheid', label: 'Anonimiteit en Veiligheid' },
     { key: 'huren', label: 'Huren en Rendement' },
     { key: 'api', label: 'API en Automatisering' },
@@ -101,7 +101,7 @@ export function FaqTab() {
           Veelgestelde Vragen over de Logs Rent Beurs
         </h1>
         <p className="text-slate-300 text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed">
-          Alles wat u moet weten over onze veilige escrow protocollen, geanonimiseerde accountnoteringen, geautomatiseerde daghuur en API-koppelingen.
+          Alles wat u moet weten over onze veilige borgprotocollen, geanonimiseerde accountnoteringen, geautomatiseerde daghuur en API-koppelingen.
         </p>
       </div>
 

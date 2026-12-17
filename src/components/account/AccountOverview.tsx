@@ -176,7 +176,7 @@ export function AccountOverview({
           <div>
             <div className="flex items-center justify-between mb-2">
               <span className="text-[11px] text-slate-400 font-bold uppercase tracking-wider">
-                Gereserveerd in Escrow
+                Gereserveerd in Kluis
               </span>
               <div className="w-7 h-7 rounded-lg bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
                 <ShieldCheck className="w-4 h-4" />
@@ -191,7 +191,7 @@ export function AccountOverview({
           </div>
 
           <div className="text-[10px] text-slate-400 mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between">
-            <span>Escrow-garantie:</span>
+            <span>Zekerheidsgarantie:</span>
             <span className="text-emerald-400 font-bold">100% Gedekt</span>
           </div>
         </div>
@@ -451,7 +451,7 @@ export function AccountOverview({
 
               <div className="p-3 bg-[#080C14] rounded-xl border border-slate-850 flex items-center justify-between">
                 <div>
-                  <span className="text-white font-bold block">Escrow Vault</span>
+                  <span className="text-white font-bold block">Borg Kluis</span>
                   <span className="text-slate-400 text-[10px]">Geautomatiseerde borgstelling</span>
                 </div>
                 <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 font-bold text-[10px]">

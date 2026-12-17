@@ -1,7 +1,7 @@
 {
   "name": "logs.rent — Digital Asset Exchange",
   "short_name": "logs.rent",
-  "description": "Digitale marktplaats en beurs voor accountverhuur, realtime orderboeken, escrow en portfolio-beheer.",
+  "description": "Digitale marktplaats en beurs voor accountverhuur, realtime orderboeken, zekerheidsborg en portfolio-beheer.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait-primary",

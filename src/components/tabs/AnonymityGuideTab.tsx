@@ -16,7 +16,7 @@ export function AnonymityGuideTab() {
         </h2>
         <p className="text-slate-300 text-xs leading-relaxed max-w-3xl font-sans">
           Waarom accounts worden aangeboden onder een anonieme ID (zoals ID #9812), hoe sessie-overdracht
-          werkt via cookies en residentiële proxies, en hoe de escrow-borgsom kopers en verhuurders beschermt.
+          werkt via cookies en residentiële proxies, en hoe de zekerheidsborg kopers en verhuurders beschermt.
         </p>
       </div>
 
@@ -105,7 +105,7 @@ export function AnonymityGuideTab() {
               <tr>
                 <td className="py-3 font-bold text-white">Overdrachtsmethode</td>
                 <td className="text-rose-400">Handmatige overdracht via chat zonder borg</td>
-                <td className="text-emerald-400 font-bold">Geautomatiseerde Escrow Handoff</td>
+                <td className="text-emerald-400 font-bold">Geautomatiseerde Kluis Handoff</td>
               </tr>
               <tr>
                 <td className="py-3 font-bold text-white">2FA Authenticatie</td>

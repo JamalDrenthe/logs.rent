@@ -87,7 +87,7 @@ export function HandoffWizardModal({
           <div>
             <div className="flex items-center gap-2">
               <h3 className="text-base font-bold text-white">
-                Geautomatiseerde 2FA & Escrow Handoff Wizard
+                Geautomatiseerde 2FA & Kluis Handoff Wizard
               </h3>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                 Stealth Protocol
@@ -130,7 +130,7 @@ export function HandoffWizardModal({
                 <span className="text-white font-bold">ID #{accountId}</span>
               </div>
               <div className="flex items-center justify-between text-slate-300">
-                <span>Escrow Borg Status:</span>
+                <span>Zekerheidsborg Status:</span>
                 <span className="text-emerald-400 font-bold flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   Gevalideerd & Geblokkeerd
@@ -138,7 +138,7 @@ export function HandoffWizardModal({
               </div>
               <div className="flex items-center justify-between text-slate-300">
                 <span>Borgsom Veiligheid:</span>
-                <span className="text-white">€ 250,00 (Vastgezet in Escrow)</span>
+                <span className="text-white">€ 250,00 (Vastgezet in Kluis)</span>
               </div>
               <div className="flex items-center justify-between text-slate-300">
                 <span>Audit Risico Ban Score:</span>
@@ -293,7 +293,7 @@ export function HandoffWizardModal({
 
             <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-xs text-emerald-300 font-mono">
               Vul deze code in op het platform login scherm. Omdat het account gekoppeld is aan ons
-              veilige escrow systeem, genereert de simulator exact geldige TOTP tokens.
+              veilige kluissysteem, genereert de simulator exact geldige TOTP tokens.
             </div>
 
             <div className="grid grid-cols-2 gap-3 pt-1">
@@ -323,7 +323,7 @@ export function HandoffWizardModal({
               </div>
               <h4 className="text-base font-bold text-white">Transactie & Overdracht Voltooid!</h4>
               <p className="text-slate-300 max-w-md mx-auto">
-                Koper en verkoper hebben de overdracht bevestigd. De escrow borgsom van € 250 blijft
+                Koper en verkoper hebben de overdracht bevestigd. De zekerheidsborg van € 250 blijft
                 beveiligd tot het einde van de huurtermijn en is beschermd tegen bans.
               </p>
             </div>
@@ -334,7 +334,7 @@ export function HandoffWizardModal({
                 <span className="text-emerald-400 font-bold">Actief & Verhuurd</span>
               </div>
               <div>
-                <span className="text-slate-500 block">Escrow Polis:</span>
+                <span className="text-slate-500 block">Garantie Polis:</span>
                 <span className="text-white">100% Borg Garantie</span>
               </div>
             </div>

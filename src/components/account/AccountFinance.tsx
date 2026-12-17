@@ -179,7 +179,7 @@ export function AccountFinance({
     if (txFilter === 'deposit') return tx.type === 'Storting';
     if (txFilter === 'withdraw') return tx.type === 'Opname';
     if (txFilter === 'yield') return tx.type === 'Huur Inkomsten';
-    if (txFilter === 'escrow') return tx.type === 'Borg Escrow';
+    if (txFilter === 'escrow') return tx.type === 'Zekerheidsborg';
     return true;
   });
 
@@ -589,7 +589,7 @@ export function AccountFinance({
                 : 'bg-[#080C14] text-slate-400 border-slate-800 hover:text-white'
             }`}
           >
-            Escrow Borgsommen
+            Zekerheidsborgsommen
           </button>
         </div>
 

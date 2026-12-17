@@ -122,7 +122,7 @@ export function CatalogusTab({
           </h2>
           <p className="text-xs text-slate-300 mt-1 max-w-2xl leading-relaxed">
             Inspecteer en filter accounts per sector en moederbedrijf (ByteDance, Meta, Google, Valve, Sony, Uber, Stripe).
-            Inclusief Original Email (OGE), residentiële sessies en 100% escrow borgbescherming.
+            Inclusief Original Email (OGE), residentiële sessies en 100% zekerheidsborg bescherming.
           </p>
         </div>
         <div className="flex items-center gap-2 text-xs font-mono shrink-0">
@@ -152,7 +152,7 @@ export function CatalogusTab({
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="w-4 h-4 shrink-0 text-cyan-400" />
             <span>
-              <strong>Handelaarsaccount Actief:</strong> Koop accounts direct in permanent eigendom (incl. inloggegevens in Portfolio) of huur per dag met escrow borg.
+              <strong>Handelaarsaccount Actief:</strong> Koop accounts direct in permanent eigendom (incl. inloggegevens in Portfolio) of huur per dag met zekerheidsborg.
             </span>
           </div>
           <span className="text-[10px] bg-cyan-500/20 text-cyan-400 px-2.5 py-1 rounded-lg border border-cyan-500/30 font-bold uppercase">
@@ -588,7 +588,7 @@ export function CatalogusTab({
               <span className="text-emerald-400 font-bold">{acc.banRiskPercent}% (Veilig)</span>
             </div>
             <div className="flex justify-between text-[11px]">
-              <span className="text-slate-500">Escrow Borg:</span>
+              <span className="text-slate-500">Zekerheidsborg:</span>
               <span>€ {acc.escrowBorg},00</span>
             </div>
           </div>
@@ -601,7 +601,7 @@ export function CatalogusTab({
             </span>
             <span className="inline-flex items-center gap-1 bg-[#080C14] px-2 py-0.5 rounded border border-slate-800 text-cyan-400">
               <Lock className="w-3 h-3" />
-              <span>Escrow Borg</span>
+              <span>Zekerheidsborg</span>
             </span>
           </div>
         </div>

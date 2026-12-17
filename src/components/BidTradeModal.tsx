@@ -114,7 +114,7 @@ export function BidTradeModal({
           </div>
           <h3 className="text-base font-bold text-white leading-tight">{account.title}</h3>
           <p className="text-xs text-slate-400 font-mono mt-0.5">
-            Platform: {account.platform} • Escrow Borg: € {account.escrowBorg}
+            Platform: {account.platform} • Zekerheidsborg: € {account.escrowBorg}
           </p>
         </div>
 
@@ -176,7 +176,7 @@ export function BidTradeModal({
         {success && (
           <div className="p-3 mb-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4" />
-            <span>Order succesvol vastgelegd in Escrow register!</span>
+            <span>Order succesvol vastgelegd in Kluis register!</span>
           </div>
         )}
 
@@ -222,11 +222,11 @@ export function BidTradeModal({
                   <span className="text-white font-bold">€ {amount * rentDays},00</span>
                 </div>
                 <div className="flex justify-between text-slate-400">
-                  <span>Tijdelijke Escrow Borg:</span>
+                  <span>Tijdelijke Zekerheidsborg:</span>
                   <span className="text-amber-400">€ {account.escrowBorg},00</span>
                 </div>
                 <div className="flex justify-between text-white border-t border-slate-800 pt-1.5 font-bold">
-                  <span>Totaal te blokkeren in Escrow:</span>
+                  <span>Totaal te blokkeren in Kluis:</span>
                   <span className="text-emerald-400 text-sm">€ {totalCost.toLocaleString('nl-NL')},00</span>
                 </div>
               </div>
@@ -254,7 +254,7 @@ export function BidTradeModal({
                   <span className="text-white font-bold">€ {amount.toLocaleString('nl-NL')},00</span>
                 </div>
                 <div className="flex justify-between text-slate-400">
-                  <span>Escrow Commissie (0% intro):</span>
+                  <span>Borg Commissie (0% intro):</span>
                   <span className="text-emerald-400">€ 0,00</span>
                 </div>
                 <div className="flex justify-between text-white border-t border-slate-800 pt-1.5 font-bold">
@@ -267,7 +267,7 @@ export function BidTradeModal({
 
           <div className="flex items-center gap-2 text-[11px] text-emerald-400 bg-emerald-500/10 p-2.5 rounded-xl border border-emerald-500/20">
             <ShieldCheck className="w-4 h-4 shrink-0" />
-            <span>Escrow Bescherming: Geen uitbetaling voor 2FA en credential verificatie.</span>
+            <span>Kopersbescherming: Geen uitbetaling voor 2FA en credential verificatie.</span>
           </div>
 
           <button

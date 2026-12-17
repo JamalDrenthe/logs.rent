@@ -48,7 +48,7 @@ export function DispuutTab({
 
     onAddDispute(newDispute);
     setShowModal(false);
-    setSuccessNotice('Dispuut succesvol ingediend. De escrow desk analyseert de sessie- en inloglogs.');
+    setSuccessNotice('Dispuut succesvol ingediend. De dispuutdesk analyseert de sessie- en inloglogs.');
     setTimeout(() => setSuccessNotice(''), 3000);
   };
 
@@ -60,12 +60,12 @@ export function DispuutTab({
           <div className="flex items-center gap-2 mb-1.5 font-mono">
             <ShieldAlert className="w-5 h-5 text-cyan-400" />
             <h2 className="text-xl font-bold text-white font-mono">
-              Dispuut- &amp; Escrow Centrum
+              Dispuut- &amp; Borg Centrum
             </h2>
           </div>
           <p className="text-xs text-slate-300 max-w-2xl leading-relaxed">
             Als huurder of koper beschermd tegen onrechtmatige bans, haperende inloggegevens of
-            voortijdige wachtwoordwijzigingen. De vastgezette escrow borgsom dekt schade 100% af.
+            voortijdige wachtwoordwijzigingen. De vastgezette zekerheidsborg dekt schade 100% af.
           </p>
         </div>
 
@@ -89,7 +89,7 @@ export function DispuutTab({
       <div className="bg-[#0F172A] border border-slate-800 rounded-2xl p-6 shadow-xl">
         <h3 className="text-base font-bold text-white font-mono mb-4 flex items-center justify-between border-b border-slate-800 pb-3">
           <span>Actieve & Afgeronde Geschillen</span>
-          <span className="text-xs text-slate-400 font-normal">Escrow Borg Teruggave Systeem</span>
+          <span className="text-xs text-slate-400 font-normal">Zekerheidsborg Teruggave Systeem</span>
         </h3>
 
         <div className="space-y-4 font-mono text-xs">
@@ -168,7 +168,7 @@ export function DispuutTab({
               </div>
               <div>
                 <h3 className="text-base font-bold text-white">
-                  Nieuw Escrow Geschil Melden
+                  Nieuw Borg Geschil Melden
                 </h3>
                 <p className="text-xs text-slate-400 font-mono">
                   Borgteruggave en audit verificatie
@@ -222,7 +222,7 @@ export function DispuutTab({
               </div>
 
               <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-emerald-400 text-xs">
-                Bij een terechte melding keert de escrow kassa automatisch de € 250
+                Bij een terechte melding keert de borgkassa automatisch de € 250
                 borgsom terug naar uw handelskassa.
               </div>
 

@@ -81,7 +81,7 @@ export function AccountProfile({
             Persoonlijke Gegevens, Woonadres &amp; Verificatieniveau
           </h3>
           <p className="text-slate-400 text-xs mt-0.5">
-            Zorg dat je gegevens kloppen voor officiële transactiebewijzen, SEPA-uitbetalingen en escrow claims.
+            Zorg dat je gegevens kloppen voor officiële transactiebewijzen, SEPA-uitbetalingen en borgclaims.
           </p>
         </div>
 

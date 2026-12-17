@@ -250,12 +250,12 @@ export default function App() {
       login: 'Inloggen',
       register: 'Registreren',
       logout: 'Log uit',
-      stats: ['24u Handelsvolume', 'Actieve Accounts', 'Escrow Borgsommen', 'A-Grade Accounts', 'Succesvolle Overdrachten'],
+      stats: ['24u Handelsvolume', 'Actieve Accounts', 'Zekerheidsborg', 'A-Grade Accounts', 'Succesvolle Overdrachten'],
       footer: 'Realtime Digitale Account & Flex Activa Marktplaats',
       theme: 'Donkere modus',
       heroEyebrow: 'De exchange voor digitale assets',
       heroTitle: 'Handel met overzicht.',
-      heroDescription: 'Ontdek, vergelijk en beheer digitale accounts met realtime marktdata, escrow-bescherming en een portfolio dat met je meebeweegt.',
+      heroDescription: 'Ontdek, vergelijk en beheer digitale accounts met realtime marktdata, borgbescherming en een portfolio dat met je meebeweegt.',
       liveMarket: 'Markt live',
       activeListings: '3.492 actieve listings',
       browse: 'Bekijk catalogus'
@@ -269,12 +269,12 @@ export default function App() {
       login: 'Sign in',
       register: 'Register',
       logout: 'Log out',
-      stats: ['24h Market Volume', 'Active Accounts', 'Escrow Deposits', 'A-Grade Accounts', 'Verified Handoffs'],
+      stats: ['24h Market Volume', 'Active Accounts', 'Security Deposits', 'A-Grade Accounts', 'Verified Handoffs'],
       footer: 'Realtime Digital Account & Flexible Asset Marketplace',
       theme: 'Light mode',
       heroEyebrow: 'The exchange for digital assets',
       heroTitle: 'Trade with clarity.',
-      heroDescription: 'Discover, compare and manage digital accounts with realtime market data, escrow protection and a portfolio that moves with you.',
+      heroDescription: 'Discover, compare and manage digital accounts with realtime market data, deposit protection and a portfolio that moves with you.',
       liveMarket: 'Market live',
       activeListings: '3,492 active listings',
       browse: 'Browse catalog'
@@ -289,7 +289,7 @@ export default function App() {
   // Open trade modal with pre-filled price and mode
   const handleOpenTradeModal = (mode: 'buy' | 'rent' | 'bid', price?: number) => {
     if (userRole === 'visitor') {
-      triggerToast('Log in als handelaar om direct orders te plaatsen met Escrow borg.');
+      triggerToast('Log in als handelaar om direct orders te plaatsen met zekerheidsborg.');
       setIsAuthOpen(true);
       return;
     }
@@ -336,7 +336,7 @@ export default function App() {
       id: `WTX-${Date.now().toString().slice(-4)}`,
       type: 'Order Transactie',
       amount: totalCost,
-      method: `Logs Rent Escrow (${tradeData.type} ID #${tradeData.accountId})`,
+      method: `Logs Rent Kluis (${tradeData.type} ID #${tradeData.accountId})`,
       date: 'Zojuist',
       status: 'Voltooid',
       isCredit: false
@@ -450,7 +450,7 @@ export default function App() {
       setAccounts((prev) =>
         prev.map((a) => (a.id === selectedAccount.id ? { ...a, status: 'rented' } : a))
       );
-      triggerToast(`Account ID #${selectedAccount.id} voor ${tradeData.days || 7} dagen gehuurd met Escrow borg!`);
+      triggerToast(`Account ID #${selectedAccount.id} voor ${tradeData.days || 7} dagen gehuurd met zekerheidsborg!`);
       setIsHandoffOpen(true);
     } else {
       triggerToast(`Bod van € ${tradeData.price},00 voor ${selectedAccount.title} in orderboek geplaatst!`);
@@ -469,7 +469,7 @@ export default function App() {
     crmos.logActivity({
       type: 'trade',
       title: `${tradeData.type} transactie: ${selectedAccount.title}`,
-      description: `Transactiewaarde: € ${totalCost} (${tradeData.type === 'HUUR' ? `${tradeData.days || 7} dagen huur` : 'Eigendomsoverdracht'}). Escrow borg: € ${tradeData.escrowBorg}.`,
+      description: `Transactiewaarde: € ${totalCost} (${tradeData.type === 'HUUR' ? `${tradeData.days || 7} dagen huur` : 'Eigendomsoverdracht'}). Zekerheidsborg: € ${tradeData.escrowBorg}.`,
       performed_by: currentUser || 'Anonieme Handelaar'
     }).catch(() => {});
   };
@@ -489,7 +489,7 @@ export default function App() {
       id: `WTX-${Date.now().toString().slice(-4)}`,
       type: 'Huur Inkomsten',
       amount: unclaimedYield,
-      method: 'Logs Rent Escrow Yield Uitkering',
+      method: 'Logs Rent Huur Yield Uitkering',
       date: 'Zojuist',
       status: 'Voltooid',
       isCredit: true
@@ -577,7 +577,7 @@ export default function App() {
       id: `WTX-${Date.now().toString().slice(-4)}`,
       type: 'Storting',
       amount: dispute.amountBorg,
-      method: `Escrow Borg Teruggave (${dispute.id})`,
+      method: `Borg Teruggave (${dispute.id})`,
       date: 'Zojuist',
       status: 'Voltooid',
       isCredit: true
@@ -618,7 +618,7 @@ export default function App() {
     ...(isAdmin ? [{ key: 'admin', label: 'Admin', icon: ShieldAlert }] : []),
     { key: 'investbotiq', label: language === 'nl' ? 'Automatisering' : 'Automation', icon: Bot },
     { key: 'valuatie', label: language === 'nl' ? 'Valuatie' : 'Valuation', icon: Calculator },
-    { key: 'escrow', label: 'Escrow & 2FA', icon: ShieldCheck },
+    { key: 'escrow', label: 'Borg & 2FA', icon: ShieldCheck },
     { key: 'dispuut', label: language === 'nl' ? 'Dispuut Centrum' : 'Dispute Center', icon: ShieldAlert },
     { key: 'api', label: 'API Portal', icon: Code },
     { key: 'veiligheid', label: language === 'nl' ? 'ToS Veiligheid' : 'ToS Safety', icon: EyeOff },
@@ -1141,7 +1141,7 @@ export default function App() {
               onClick={() => setIsHandoffOpen(true)}
               className="hover:text-emerald-400 transition cursor-pointer"
             >
-              Escrow &amp; 2FA
+              Borg &amp; 2FA
             </button>
             <span>•</span>
             <button
@@ -1227,7 +1227,7 @@ export default function App() {
         onClose={() => setIsHandoffOpen(false)}
         accountId={selectedAccount.id}
         accountTitle={selectedAccount.title}
-        onSuccess={() => triggerToast('Escrow handoff en contractoverdracht succesvol afgerond!')}
+        onSuccess={() => triggerToast('Veilige handoff en contractoverdracht succesvol afgerond!')}
       />
 
       <ListingModal

@@ -106,7 +106,7 @@ export function AuthTab({ initialMode = 'login', onLoginSuccess, currentUser, on
         <p className="text-xs text-slate-400 font-mono">
           {currentUser
             ? 'Beheer je actieve accounts, transacties en sessies'
-            : 'De betrouwbare account- en logmarktplaats met escrow bescherming'}
+            : 'De betrouwbare account- en logmarktplaats met borgbescherming'}
         </p>
       </div>
 

@@ -12,8 +12,8 @@ export function OverOnsTab({ onNavigate }: OverOnsTabProps = {}) {
       icon: Lock
     },
     {
-      title: '100% Escrow Borgsom Garantie',
-      desc: 'Zowel koper als verkoper zijn beschermd door geautomatiseerde escrow contracten. De borgsom wordt pas vrijgegeven wanneer de sessie en inlogverificatie vlekkeloos zijn gevalideerd.',
+      title: '100% Zekerheidsborg Garantie',
+      desc: 'Zowel koper als verkoper zijn beschermd door geautomatiseerde borgcontracten. De borgsom wordt pas vrijgegeven wanneer de sessie en inlogverificatie vlekkeloos zijn gevalideerd.',
       icon: ShieldCheck
     },
     {
@@ -32,7 +32,7 @@ export function OverOnsTab({ onNavigate }: OverOnsTabProps = {}) {
     {
       year: '2023',
       title: 'Oprichting Logs Rent Marktplaats',
-      text: 'Lancering van het geautomatiseerde escrow platform voor veilige verkoop en verhuur van digitale accounts.'
+      text: 'Lancering van het geautomatiseerde handelsplatform voor veilige verkoop en verhuur van digitale accounts.'
     },
     {
       year: '2024',
@@ -70,7 +70,7 @@ export function OverOnsTab({ onNavigate }: OverOnsTabProps = {}) {
           </h1>
 
           <p className="text-slate-300 text-sm leading-relaxed">
-            logs.rent is opgericht met een heldere missie: het professionaliseren, beveiligen en liquide maken van digitale accounts. Waar traditionele fora en schimmige chatgroepen kopers blootstellen aan oplichting en plotselinge bans, biedt logs.rent een gereguleerd ecosysteem met realtime orderboeken, verplichte escrow borgsommen en geavanceerde stealth sessie overdrachten.
+            logs.rent is opgericht met een heldere missie: het professionaliseren, beveiligen en liquide maken van digitale accounts. Waar traditionele fora en schimmige chatgroepen kopers blootstellen aan oplichting en plotselinge bans, biedt logs.rent een gereguleerd ecosysteem met realtime orderboeken, verplichte zekerheidsborgsommen en geavanceerde stealth sessie overdrachten.
           </p>
         </div>
       </div>
@@ -113,7 +113,7 @@ export function OverOnsTab({ onNavigate }: OverOnsTabProps = {}) {
           </div>
 
           <div className="p-4 bg-[#0F172A] rounded-xl border border-slate-850">
-            <span className="text-xs text-slate-400 block mb-1">Vastgezet Escrow Saldo</span>
+            <span className="text-xs text-slate-400 block mb-1">Vastgezet Borgsaldo</span>
             <span className="text-2xl font-black text-emerald-400">€ 128.450</span>
             <span className="text-[11px] text-slate-400 block mt-1">Actieve Borgstellingen</span>
           </div>

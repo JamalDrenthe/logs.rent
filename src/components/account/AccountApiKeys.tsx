@@ -128,7 +128,7 @@ export function AccountApiKeys() {
 
           <div className="pt-2 text-[10px] text-slate-400 flex items-center justify-between">
             <span>Rechten:</span>
-            <span className="text-slate-300 font-bold">orders:full • vault:totp • escrow:trade</span>
+            <span className="text-slate-300 font-bold">orders:full • vault:totp • vault:trade</span>
           </div>
         </div>
 

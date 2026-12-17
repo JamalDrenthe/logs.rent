@@ -775,8 +775,8 @@ export const INITIAL_DISPUTES: DisputeItem[] = [
 
 export const INITIAL_WALLET_TRANSACTIONS: WalletTransaction[] = [
   { id: 'WTX-101', type: 'Storting', amount: 5000, method: 'iDEAL Rabobank', date: 'Vandaag 09:15', status: 'Voltooid', isCredit: true },
-  { id: 'WTX-102', type: 'Huur Inkomsten', amount: 125, method: 'Logs Rent Escrow Yield', date: 'Gisteren 23:59', status: 'Voltooid', isCredit: true },
-  { id: 'WTX-103', type: 'Borg Escrow', amount: 250, method: 'Gereserveerd voor ID #9812', date: '12 Sep 14:20', status: 'Voltooid', isCredit: false },
+  { id: 'WTX-102', type: 'Huur Inkomsten', amount: 125, method: 'Logs Rent Huur Yield', date: 'Gisteren 23:59', status: 'Voltooid', isCredit: true },
+  { id: 'WTX-103', type: 'Zekerheidsborg', amount: 250, method: 'Gereserveerd voor ID #9812', date: '12 Sep 14:20', status: 'Voltooid', isCredit: false },
   { id: 'WTX-104', type: 'Storting', amount: 10000, method: 'USDT TRC20 Crypto', date: '10 Sep 11:00', status: 'Voltooid', isCredit: true }
 ];
 

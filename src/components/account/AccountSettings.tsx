@@ -193,7 +193,7 @@ export function AccountSettings() {
                 <span>Geanonimiseerde ID Notatie Actief</span>
               </div>
               <p className="text-slate-400 text-[10px] leading-relaxed">
-                Jouw genoteerde accounts worden altijd publiek afgeschermd achter ID codes (zoals ID #9812). Publieke handles worden pas na escrow handoff en TOTP handshake vrijgegeven.
+                Jouw genoteerde accounts worden altijd publiek afgeschermd achter ID codes (zoals ID #9812). Publieke handles worden pas na beveiligde handoff en TOTP handshake vrijgegeven.
               </p>
             </div>
           </div>

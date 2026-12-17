@@ -69,7 +69,7 @@ export function HomeTab({
   const stats = [
     { label: isNl ? '24u Handelsvolume' : '24h Trading Volume', value: '€ 482.910', note: '+14.8%', color: 'text-emerald-400' },
     { label: isNl ? 'Actieve Logs & Accounts' : 'Active Logs & Accounts', value: '3.492 Stuks', note: isNl ? 'Geverifieerd' : 'Verified', color: 'text-cyan-400' },
-    { label: isNl ? 'Borgsommen in Escrow' : 'Protected Escrow Deposits', value: '€ 128.450', note: isNl ? 'Gedekt in kassa' : 'Held in vault', color: 'text-emerald-400' },
+    { label: isNl ? 'Gereserveerde Borg' : 'Protected Deposits', value: '€ 128.450', note: isNl ? 'Gedekt in kassa' : 'Held in vault', color: 'text-emerald-400' },
     { label: isNl ? 'Gemiddelde Overdracht' : 'Avg. Transfer Time', value: '< 2 min', note: isNl ? 'Directe 2FA' : 'Instant 2FA', color: 'text-amber-400' },
   ];
 
@@ -83,10 +83,10 @@ export function HomeTab({
     },
     {
       step: '02',
-      title: isNl ? 'Beveiligde Escrow & Borg' : 'Secured Escrow Vault',
+      title: isNl ? 'Beveiligde Kluis & Borg' : 'Secured Vault & Deposit',
       desc: isNl
-        ? 'Betalingen en borgsommen worden automatisch vergrendeld in de escrow kassa. Pas na succesvolle validatie volgt uitbetaling.'
-        : 'Payments and deposits are locked inside the escrow vault. Payouts only release after successful verification.'
+        ? 'Betalingen en borgsommen worden automatisch vergrendeld in de beveiligde kluis. Pas na succesvolle validatie volgt uitbetaling.'
+        : 'Payments and deposits are locked inside the secured vault. Payouts only release after successful verification.'
     },
     {
       step: '03',
@@ -105,10 +105,10 @@ export function HomeTab({
         : 'Under "Logs" you find verified accounts for permanent purchase or inspection. Under "Rent" you access the live exchange to temporarily rent or lease accounts per day with passive yield.'
     },
     {
-      q: isNl ? 'Hoe beschermt het Escrow-systeem mijn aankoop of huur?' : 'How does the Escrow system protect my transaction?',
+      q: isNl ? 'Hoe beschermt het Borgsysteem mijn aankoop of huur?' : 'How does the Deposit system protect my transaction?',
       a: isNl
-        ? 'Bij elke transactie of huurperiode wordt het bedrag plus een borgsom vastgezet in onze smart escrow. Pas wanneer de koper/huurder de accountoverdracht via de Handoff Wizard heeft geverifieerd, wordt het geld vrijgegeven.'
-        : 'During every transaction or rental, funds and security deposits are held in our smart escrow vault. Funds are only released once account transfer is verified in the Handoff Wizard.'
+        ? 'Bij elke transactie of huurperiode wordt het bedrag plus een zekerheidsborg vastgezet in onze beveiligde kluis. Pas wanneer de koper/huurder de accountoverdracht via de Handoff Wizard heeft geverifieerd, wordt het geld vrijgegeven.'
+        : 'During every transaction or rental, funds and security deposits are held in our secured vault. Funds are only released once account transfer is verified in the Handoff Wizard.'
     },
     {
       q: isNl ? 'Kan ik zelf accounts verhuren en yield verdienen?' : 'Can I list my own accounts and earn daily yield?',
@@ -119,8 +119,8 @@ export function HomeTab({
     {
       q: isNl ? 'Wat gebeurt er als de huurder de gegevens wijzigt?' : 'What happens if a renter alters credentials?',
       a: isNl
-        ? 'De huurder heeft een borgsom (escrow) gestort. Bij niet-toegestane wijzigingen of contractbreuk keert ons geautomatiseerde Dispuut Centrum de borg direct uit aan de accounteigenaar.'
-        : 'The renter has locked a deposit in escrow. Any unauthorized changes trigger our automated Dispute Center to forfeit the deposit to the owner.'
+        ? 'De huurder heeft een zekerheidsborg gestort. Bij niet-toegestane wijzigingen of contractbreuk keert ons geautomatiseerde Dispuut Centrum de borg direct uit aan de accounteigenaar.'
+        : 'The renter has locked a security deposit. Any unauthorized changes trigger our automated Dispute Center to forfeit the deposit to the owner.'
     }
   ];
 
@@ -171,7 +171,7 @@ export function HomeTab({
                 </span>
               </div>
               <p className="text-slate-400 text-[11px] mt-0.5">
-                Actieve sessie: {currentUser} • Handelskassa &amp; Escrow Borgsommen actief
+                Actieve sessie: {currentUser} • Handelskassa &amp; Zekerheidsborg actief
               </p>
             </div>
           </div>
@@ -194,24 +194,6 @@ export function HomeTab({
         </div>
       )}
 
-      {userRole === 'visitor' && (
-        <div className="bg-[#0F172A] border border-slate-800 rounded-2xl p-3.5 px-4 sm:px-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-xs">
-          <div className="flex items-center gap-2.5 text-slate-400">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-            <span>
-              <strong>Bezoeker Weergave:</strong> Verken publieke marktdata, orderboeken en noteringen.
-            </span>
-          </div>
-          <button
-            onClick={onOpenAuthModal}
-            className="text-emerald-400 hover:text-emerald-300 font-bold flex items-center gap-1 text-xs shrink-0"
-          >
-            <span>Log in om te handelen met escrow borg</span>
-            <ArrowRight className="w-3 h-3" />
-          </button>
-        </div>
-      )}
-
       {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-b from-slate-900/90 via-[#080C14] to-[#080C14] p-6 sm:p-10 lg:p-14 shadow-2xl">
         <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -229,7 +211,7 @@ export function HomeTab({
                   <span className="bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-400 bg-clip-text text-transparent">
                     Geverifieerde Logs
                   </span> <br />
-                  met Escrow Garantie.
+                  met Zekerheidsgarantie.
                 </>
               ) : (
                 <>
@@ -237,15 +219,15 @@ export function HomeTab({
                   <span className="bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-400 bg-clip-text text-transparent">
                     Verified Logs
                   </span> <br />
-                  with Escrow Protection.
+                  with Deposit Protection.
                 </>
               )}
             </h1>
 
             <p className="text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed">
               {isNl
-                ? 'Koop geverifieerde accounts in permanent eigendom of huur flexibel per dag. Alle transacties zijn beschermd met een verplichte borgsom in escrow en een gecontroleerde 2FA-overdracht.'
-                : 'Acquire verified digital accounts or rent them flexibly per day. All orders are protected with an escrow security deposit and verified 2FA handoff.'}
+                ? 'Koop geverifieerde accounts in permanent eigendom of huur flexibel per dag. Alle transacties zijn beschermd met een verplichte zekerheidsborg en een gecontroleerde 2FA-overdracht.'
+                : 'Acquire verified digital accounts or rent them flexibly per day. All orders are protected with a security deposit and verified 2FA handoff.'}
             </p>
 
             {/* Main Action CTAs */}
@@ -346,7 +328,7 @@ export function HomeTab({
                     <span className="text-cyan-400 text-base font-bold">€ {heroAccount.rentPerDay},00 <span className="text-[10px] font-normal text-slate-400">/dag</span></span>
                   </div>
                   <div>
-                    <span className="text-slate-500 block text-[10px] uppercase">{isNl ? 'Escrow Borg' : 'Escrow Deposit'}</span>
+                    <span className="text-slate-500 block text-[10px] uppercase">{isNl ? 'Zekerheidsborg' : 'Security Deposit'}</span>
                     <span className="text-slate-300 font-semibold">€ {heroAccount.escrowBorg},00</span>
                   </div>
                   <div>
@@ -379,7 +361,7 @@ export function HomeTab({
                 <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono pt-1">
                   <span className="flex items-center gap-1.5 text-emerald-400">
                     <ShieldCheck className="w-3.5 h-3.5" />
-                    100% Escrow Protected
+                    100% Borg Beschermd
                   </span>
                   <span>{heroAccount.followersOrRating}</span>
                 </div>
@@ -476,7 +458,7 @@ export function HomeTab({
               <p className="text-slate-300 text-sm leading-relaxed">
                 {isNl
                   ? 'Betreed de beurs om accounts per dag of week te huren voor tijdelijke campagnes, ritten of projecten. Bezit je zelf accounts? Verhuur ze en ontvang dagelijks huurinkomsten met 100% borgbescherming.'
-                  : 'Access the exchange to rent accounts per day or week for projects and operations. Own idle accounts? Lease them for steady daily income with escrow protection.'}
+                  : 'Access the exchange to rent accounts per day or week for projects and operations. Own idle accounts? Lease them for steady daily income with deposit protection.'}
               </p>
             </div>
 
@@ -487,7 +469,7 @@ export function HomeTab({
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>{isNl ? 'Automatische Escrow borgtocht tegen misbruik' : 'Automated Escrow deposit locking against misuse'}</span>
+                <span>{isNl ? 'Automatische zekerheidsborg tegen misbruik' : 'Automated security deposit locking against misuse'}</span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -706,7 +688,7 @@ export function HomeTab({
         </div>
       </section>
 
-      {/* 4. HOE HET WERKT (3-STAPPEN ESCROW WORKFLOW) */}
+      {/* 4. HOE HET WERKT (3-STAPPEN OVERDRACHT WORKFLOW) */}
       <section className="rounded-3xl border border-slate-800 bg-[#0F172A]/80 p-8 sm:p-12 space-y-10">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-emerald-400 font-mono text-xs">
@@ -714,12 +696,12 @@ export function HomeTab({
             <span>{isNl ? 'GEGARANDEERD VEILIG' : 'SECURITY GUARANTEED'}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            {isNl ? 'Hoe werkt de Logs Rent Overdracht?' : 'How Does the Logs Rent Escrow Work?'}
+            {isNl ? 'Hoe werkt de Logs Rent Overdracht?' : 'How Does the Logs Rent Handoff Work?'}
           </h2>
           <p className="text-slate-400 text-sm">
             {isNl
-              ? 'Volledige bescherming voor zowel koper, huurder als verkoper via onze geautomatiseerde escrow en handoff protocollen.'
-              : 'End-to-end protection for buyer, renter, and seller via automated escrow vaults and handoff wizards.'}
+              ? 'Volledige bescherming voor zowel koper, huurder als verkoper via onze geautomatiseerde borg- en handoff protocollen.'
+              : 'End-to-end protection for buyer, renter, and seller via automated vault locks and handoff wizards.'}
           </p>
         </div>
 
@@ -769,7 +751,7 @@ export function HomeTab({
             <p className="text-slate-300 text-sm leading-relaxed max-w-lg">
               {isNl
                 ? 'Beheer je listings op schaal via onze REST API en realtime webhooks. Ontvang direct notificaties bij een nieuwe huurperiode, sessie-controle of borguitkering.'
-                : 'Manage your listings at scale via our REST API and realtime webhooks. Get immediate event notifications for rental starts, session checks, and escrow payouts.'}
+                : 'Manage your listings at scale via our REST API and realtime webhooks. Get immediate event notifications for rental starts, session checks, and vault payouts.'}
             </p>
           </div>
 
@@ -834,9 +816,9 @@ export function HomeTab({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono text-xs">
           <div className="p-5 rounded-2xl bg-[#0F172A] border border-slate-800 space-y-2.5">
             <ShieldCheck className="w-6 h-6 text-emerald-400" />
-            <h4 className="font-bold text-white text-sm">{isNl ? '100% Escrow Borg' : '100% Escrow Vault'}</h4>
+            <h4 className="font-bold text-white text-sm">{isNl ? '100% Zekerheidsborg' : '100% Protected Vault'}</h4>
             <p className="text-slate-400 text-[11px] font-sans">
-              {isNl ? 'Geen rechtstreekse overmakingen. Alle fondsen blijven in escrow tot geslaagde verificatie.' : 'Zero direct transfers. All funds held securely until verification.'}
+              {isNl ? 'Geen rechtstreekse overmakingen. Alle fondsen blijven vergrendeld tot geslaagde verificatie.' : 'Zero direct transfers. All funds held securely until verification.'}
             </p>
           </div>
 
@@ -915,8 +897,8 @@ export function HomeTab({
           </h2>
           <p className="text-slate-300 text-sm">
             {isNl
-              ? 'Verken het live aanbod aan logs of stap direct in de verhuurbeurs met orderboeken en escrow-bescherming.'
-              : 'Explore the live logs directory or step directly into the rental exchange with order books and escrow security.'}
+              ? 'Verken het live aanbod aan logs of stap direct in de verhuurbeurs met orderboeken en borgbescherming.'
+              : 'Explore the live logs directory or step directly into the rental exchange with order books and deposit security.'}
           </p>
         </div>
 

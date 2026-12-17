@@ -27,7 +27,7 @@ export function ApiPortalTab() {
               grade: 'A',
               market_price: 1450.0,
               daily_rent: 35.0,
-              escrow_status: 'ESCROW_LOCKED_SECURE',
+              vault_status: 'VAULT_LOCKED_SECURE',
               ban_risk_score: 0.01,
               auto_totp_supported: true
             }
@@ -76,7 +76,7 @@ const executeOrder = async () => {
     duration_days: 7,
     auto_2fa_handoff: true
   });
-  console.log('Order Escrow Confirmed:', data);
+  console.log('Order Vault Confirmed:', data);
 };
 executeOrder();`;
 
@@ -138,7 +138,7 @@ executeOrder();`;
                 <code className="text-slate-200">/v2/orders/execute</code>
               </div>
               <p className="text-[11px] text-slate-400 font-sans">
-                Plaats geautomatiseerde koop of huurorders met escrow verificatie.
+                Plaats geautomatiseerde koop of huurorders met borgverificatie.
               </p>
             </div>
 

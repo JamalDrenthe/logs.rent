@@ -13,7 +13,7 @@ export function InvestbotiqTab() {
   const [logs, setLogs] = useState<Array<{ id: string; time: string; text: string; type: string }>>([
     { id: '1', time: '12:45:01', text: '[GATEWAY] Verbonden met logs.rent event gateway (wss://stream.logs.rent/v2/events)', type: 'system' },
     { id: '2', time: '12:45:04', text: '[ORDER] Nieuw huurcontract gestart voor TikTok Creator #9812 (duur: 7 dagen)', type: 'info' },
-    { id: '3', time: '12:45:08', text: '[ESCROW] Borgsom € 250,00 vergrendeld in kassa kluis voor order #9812', type: 'success' },
+    { id: '3', time: '12:45:08', text: '[BORG] Borgsom € 250,00 vergrendeld in kassa kluis voor order #9812', type: 'success' },
     { id: '4', time: '12:45:12', text: '[WEBHOOK] Status-notificatie verzonden naar webhook-eindpunt: HTTP 200 OK', type: 'system' },
     { id: '5', time: '12:45:18', text: '[SESSIE] 2FA handoff code geverifieerd via Handoff Wizard voor Account ID #4021', type: 'info' }
   ]);
@@ -25,7 +25,7 @@ export function InvestbotiqTab() {
       { text: '[CATALOGUS] Nieuwe notering geplaatst: Uber Driver ID #5102 (A-Grade, minimaal ban-risico)', type: 'info' },
       { text: '[SESSIE] Geautomatiseerde cookie-validatie uitgevoerd voor ID #9812: Status Actief', type: 'success' },
       { text: '[HUUR] Daghuur afgerekend voor TikTok Creator #9812: € 35,00 bijgeschreven op kassa', type: 'success' },
-      { text: '[ESCROW] Borgsom € 350,00 gereserveerd tot afloop huurcontract', type: 'system' },
+      { text: '[BORG] Borgsom € 350,00 gereserveerd tot afloop huurcontract', type: 'system' },
       { text: '[HEARTBEAT] WebSocket verbinding stabiel • Latentie 14ms • 0 foutmeldingen', type: 'info' }
     ];
 

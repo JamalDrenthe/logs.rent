@@ -66,7 +66,7 @@ export function ContactTab() {
           Neem contact op met het Logs Rent team
         </h1>
         <p className="text-slate-300 text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed">
-          Heeft u vragen over een specifieke notering, escrow borgstellingen, API-koppelingen of zakelijke partnerschappen? Ons team reageert doorgaans binnen zestig minuten.
+          Heeft u vragen over een specifieke notering, zekerheidsborgstellingen, API-koppelingen of zakelijke partnerschappen? Ons team reageert doorgaans binnen zestig minuten.
         </p>
       </div>
 
@@ -123,7 +123,7 @@ export function ContactTab() {
                   onChange={(e) => setTopic(e.target.value)}
                   className="w-full bg-[#080C14] border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 cursor-pointer"
                 >
-                  <option value="escrow">Escrow en Borgtocht Vragen</option>
+                  <option value="escrow">Zekerheidsborg en Garantie Vragen</option>
                   <option value="listing">Account Notering en Valuatie</option>
                   <option value="api">API Koppelingen en Webhooks</option>
                   <option value="dispuut">Dispuut en Geschillenbehandeling</option>
@@ -179,8 +179,8 @@ export function ContactTab() {
               </div>
 
               <div className="p-3 bg-[#080C14] rounded-xl border border-slate-850">
-                <span className="text-slate-500 block text-[10px]">DISPUUT &amp; ESCROW DESK</span>
-                <span className="text-emerald-400 font-bold text-xs">escrow@logs.rent</span>
+                <span className="text-slate-500 block text-[10px]">DISPUUT &amp; BORG DESK</span>
+                <span className="text-emerald-400 font-bold text-xs">support@logs.rent</span>
               </div>
 
               <div className="p-3 bg-[#080C14] rounded-xl border border-slate-850">

@@ -209,7 +209,7 @@ export function BeursTab({
               </button>
               <div className="hidden sm:flex items-center gap-1.5 bg-[#080C14] px-3 py-1.5 rounded-xl border border-slate-800 text-emerald-400 text-xs font-mono">
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Escrow Gedekt</span>
+                <span>Borg Gedekt</span>
               </div>
             </div>
           </div>
@@ -228,7 +228,7 @@ export function BeursTab({
                   <span>Admin Toezicht: {selectedAccount.title} (ID #{selectedAccount.id})</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] text-slate-400">Escrow Borg: € {selectedAccount.escrowBorg}</span>
+                  <span className="text-[10px] text-slate-400">Zekerheidsborg: € {selectedAccount.escrowBorg}</span>
                   <span
                     className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
                       selectedAccount.status === 'available'
@@ -327,7 +327,7 @@ export function BeursTab({
                     ? 'Reeds verhuurd'
                     : selectedAccount.status === 'paused'
                     ? 'Tijdelijk offline'
-                    : 'Huren per dag met escrow borgsom'
+                    : 'Huren per dag met zekerheidsborg'
                 }
               >
                 <Key className="w-4 h-4" />
@@ -459,7 +459,7 @@ export function BeursTab({
         </div>
       </div>
 
-      {/* A / B / C Status Engine & Escrow Rules Banner */}
+      {/* A / B / C Status Engine & Borg Rules Banner */}
       <div className="bg-[#0F172A] border border-slate-800 rounded-2xl p-6 shadow-xl">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
           <div>
@@ -469,12 +469,12 @@ export function BeursTab({
             </h3>
             <p className="text-xs text-slate-400 mt-1">
               Geautomatiseerde verificatiescore voor maximale transparantie, minimaal ban-risico en
-              escrow borgstelling.
+              zekerheidsborgstelling.
             </p>
           </div>
           <span className="bg-[#080C14] border border-slate-700 text-slate-300 text-xs px-3 py-1.5 rounded-xl font-mono flex items-center gap-2">
             <Lock className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Escrow Borg Protocol Actief</span>
+            <span>Zekerheidsborg Protocol Actief</span>
           </span>
         </div>
 
@@ -526,7 +526,7 @@ export function BeursTab({
               </li>
               <li className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Standaard escrow borgsom vereist</span>
+                <span>Standaard zekerheidsborg vereist</span>
               </li>
             </ul>
           </div>

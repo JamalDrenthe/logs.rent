@@ -64,10 +64,10 @@ export function AdminTab({
             <span className="text-slate-400 text-xs">info@logs.rent</span>
           </div>
           <h2 className="text-2xl font-extrabold text-white font-mono">
-            Platform &amp; Escrow Beheerpaneel
+            Platform &amp; Borg Beheerpaneel
           </h2>
           <p className="text-xs text-slate-300 max-w-2xl leading-relaxed mt-1">
-            Volledige controle over actieve listings, dispuutbeslechting, escrow borgsommen en
+            Volledige controle over actieve listings, dispuutbeslechting, zekerheidsborgsommen en
             Firebase live synchronisatie voor <strong className="text-emerald-400">logs.rent</strong>.
           </p>
         </div>
@@ -87,7 +87,7 @@ export function AdminTab({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono">
         <div className="bg-[#0F172A] border border-slate-800 p-5 rounded-2xl shadow-xl">
           <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
-            <span>Escrow Vault Reserves</span>
+            <span>Borgkluis Reserves</span>
             <Lock className="w-4 h-4 text-emerald-400" />
           </div>
           <div className="text-2xl font-black text-white">€ {totalVaultBorg.toLocaleString('nl-NL')},00</div>
@@ -188,7 +188,7 @@ export function AdminTab({
               <span>Lopende geschillen ter beoordeling</span>
             </h3>
             <span className="text-xs text-slate-400 font-mono">
-              Escrow borgsommen worden automatisch vrijgegeven of teruggestort.
+              Zekerheidsborgsommen worden automatisch vrijgegeven of teruggestort.
             </span>
           </div>
 

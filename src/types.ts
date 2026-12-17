@@ -127,7 +127,7 @@ export interface DisputeItem {
 
 export interface WalletTransaction {
   id: string;
-  type: 'Storting' | 'Opname' | 'Huur Inkomsten' | 'Borg Escrow' | 'Order Transactie';
+  type: 'Storting' | 'Opname' | 'Huur Inkomsten' | 'Zekerheidsborg' | 'Order Transactie';
   amount: number;
   method: string;
   date: string;

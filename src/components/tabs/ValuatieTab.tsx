@@ -159,7 +159,7 @@ export function ValuatieTab({ onOpenListingModal }: ValuatieTabProps) {
               </div>
 
               <div className="flex justify-between items-center py-1 border-b border-slate-800/80">
-                <span className="text-slate-400">Borgsom Escrow:</span>
+                <span className="text-slate-400">Zekerheidsborg:</span>
                 <span className="text-white font-bold">€ {escrowBorg},00</span>
               </div>
 

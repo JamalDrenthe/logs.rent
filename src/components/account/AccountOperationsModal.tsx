@@ -706,7 +706,7 @@ export function AccountOperationsModal({
                 </div>
 
                 <div className="bg-[#080C14] border border-slate-800 p-3.5 rounded-xl">
-                  <span className="text-[10px] text-slate-500 uppercase block mb-1">Escrow Borg Huurder</span>
+                  <span className="text-[10px] text-slate-500 uppercase block mb-1">Zekerheidsborg Huurder</span>
                   <span className="text-xl font-black text-cyan-400 block">
                     € {item.escrowLocked || 0},00
                   </span>
@@ -802,9 +802,9 @@ export function AccountOperationsModal({
               <div className="bg-[#080C14] border border-slate-800 p-4 rounded-xl space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="font-bold text-white text-xs block">Escrow Borg &amp; Dispuutcentrum</span>
+                    <span className="font-bold text-white text-xs block">Zekerheidsborg &amp; Dispuutcentrum</span>
                     <span className="text-[10px] text-slate-400">
-                      Borgsom in escrow: € {item.escrowLocked || 0},00
+                      Borgsom in kluis: € {item.escrowLocked || 0},00
                     </span>
                   </div>
                   <button
