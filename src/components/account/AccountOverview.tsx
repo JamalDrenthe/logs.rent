@@ -323,7 +323,7 @@ export function AccountOverview({
             </div>
 
             {/* Quick Status Sub-counts */}
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div
                 onClick={() => onNavigateSection('accounts')}
                 className="bg-[#080C14] border border-slate-800 p-3 rounded-xl cursor-pointer hover:border-cyan-500/40 transition"

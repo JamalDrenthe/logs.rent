@@ -70,8 +70,8 @@ export function HandoffWizardModal({
   ];
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="bg-[#0F172A] border border-slate-700/80 w-full max-w-2xl rounded-2xl p-6 shadow-2xl relative font-sans">
+    <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+      <div className="bg-[#0F172A] border border-slate-700/80 w-full max-w-2xl max-h-[92dvh] overflow-y-auto rounded-2xl p-4 sm:p-6 shadow-2xl relative font-sans my-auto">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 text-slate-400 hover:text-white transition p-1.5 rounded-lg hover:bg-slate-800"
@@ -103,7 +103,7 @@ export function HandoffWizardModal({
         </div>
 
         {/* Steps Breadcrumbs */}
-        <div className="grid grid-cols-4 gap-2 mb-6 font-mono text-xs">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6 font-mono text-xs">
           {steps.map((s) => (
             <div
               key={s.num}
@@ -258,7 +258,7 @@ export function HandoffWizardModal({
               <span className="text-[11px] text-slate-400 uppercase tracking-widest block mb-1">
                 Dynamische 2FA TOTP Verificatie Code
               </span>
-              <div className="text-4xl font-black text-emerald-400 tracking-widest my-2">
+              <div className="text-2xl sm:text-4xl font-black text-emerald-400 tracking-widest my-2">
                 {totpCode}
               </div>
 

@@ -5,18 +5,72 @@
   --font-mono: "JetBrains Mono", monospace;
 }
 
+html {
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   min-width: 320px;
   overflow-x: hidden;
+  line-height: 1.5;
+  text-align: start;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
+/* Crisp typography, balanced headlines & orphan-free paragraphs */
+h1, h2, h3, h4, th {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+p, li, dd, blockquote {
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+code, kbd, pre {
+  overflow-wrap: anywhere;
+}
+
+/* Align currency, percentages, and IDs cleanly across all viewports */
+.font-mono,
+td,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fluid responsive display typography (WCAG 1.4.4 safe: max <= 2.5x min) */
+.fluid-hero {
+  font-size: clamp(1.875rem, 1.15rem + 3.2vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.fluid-h2 {
+  font-size: clamp(1.45rem, 1.05rem + 1.8vw, 2.25rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
 img, svg, canvas {
   max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation: none !important;
+  }
 }
 
 .scrollbar-none {

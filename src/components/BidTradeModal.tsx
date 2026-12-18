@@ -86,8 +86,8 @@ export function BidTradeModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="bg-[#0F172A] border border-slate-700/80 w-full max-w-md rounded-2xl p-6 shadow-2xl relative font-sans">
+    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+      <div className="bg-[#0F172A] border border-slate-700/80 w-full max-w-md max-h-[92dvh] overflow-y-auto rounded-2xl p-4 sm:p-6 shadow-2xl relative font-sans my-auto">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 text-slate-400 hover:text-white transition p-1.5 rounded-lg hover:bg-slate-800"
@@ -198,7 +198,7 @@ export function BidTradeModal({
                   <span>Huurperiode</span>
                   <span className="text-cyan-400 font-bold">{rentDays} dagen</span>
                 </div>
-                <div className="grid grid-cols-4 gap-1.5">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                   {[1, 3, 7, 14].map((d) => (
                     <button
                       type="button"

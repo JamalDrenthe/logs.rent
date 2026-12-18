@@ -1170,61 +1170,61 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-slate-950 border-t border-slate-800/80 py-8 px-4 sm:px-6 lg:px-8 text-xs font-mono text-slate-400 mt-auto">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <footer className="bg-slate-950 border-t border-slate-800/80 py-6 sm:py-8 px-4 sm:px-6 lg:px-8 text-xs font-mono text-slate-400 mt-auto">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6">
           <div
             onClick={() => setActiveTab('home')}
-            className="flex items-center gap-3 cursor-pointer group"
+            className="flex items-center gap-3 cursor-pointer group text-center md:text-left"
           >
-            <Logo className="w-7 h-7" variant={theme === 'light' ? 'light' : 'dark'} />
-            <span className="group-hover:text-white transition">
+            <Logo className="w-7 h-7 shrink-0" variant={theme === 'light' ? 'light' : 'dark'} />
+            <span className="group-hover:text-white transition leading-snug">
               LOGS.RENT • {copy.footer}
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-slate-400">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-5 gap-y-2.5 text-slate-400">
             <button
               onClick={() => setActiveTab('about')}
               className="hover:text-emerald-400 transition cursor-pointer"
             >
               About
             </button>
-            <span>•</span>
+            <span className="hidden sm:inline text-slate-700" aria-hidden="true">•</span>
             <button
               onClick={() => setActiveTab('career')}
               className="hover:text-emerald-400 transition cursor-pointer"
             >
               {language === 'nl' ? 'Vacatures' : 'Careers'}
             </button>
-            <span>•</span>
+            <span className="hidden sm:inline text-slate-700" aria-hidden="true">•</span>
             <button
               onClick={() => setActiveTab('contact')}
               className="hover:text-emerald-400 transition cursor-pointer"
             >
               Contact
             </button>
-            <span>•</span>
+            <span className="hidden sm:inline text-slate-700" aria-hidden="true">•</span>
             <button
               onClick={() => setIsHandoffOpen(true)}
               className="hover:text-emerald-400 transition cursor-pointer"
             >
               Borg &amp; 2FA
             </button>
-            <span>•</span>
+            <span className="hidden sm:inline text-slate-700" aria-hidden="true">•</span>
             <button
               onClick={() => setActiveTab('dispuut')}
               className="hover:text-emerald-400 transition cursor-pointer"
             >
               {language === 'nl' ? 'Dispuut Centrum' : 'Dispute Center'}
             </button>
-            <span>•</span>
+            <span className="hidden sm:inline text-slate-700" aria-hidden="true">•</span>
             <button
               onClick={() => setActiveTab('faq')}
               className="hover:text-emerald-400 transition cursor-pointer"
             >
               FAQ
             </button>
-            <span>•</span>
+            <span className="hidden sm:inline text-slate-700" aria-hidden="true">•</span>
             {userRole === 'visitor' ? (
               <>
                 <button
@@ -1236,7 +1236,7 @@ export default function App() {
                 >
                   Inloggen
                 </button>
-                <span>•</span>
+                <span className="hidden sm:inline text-slate-700" aria-hidden="true">•</span>
                 <button
                   onClick={() => {
                     setAuthModalMode('register');
@@ -1255,7 +1255,7 @@ export default function App() {
                 Log uit
               </button>
             )}
-            <span>•</span>
+            <span className="hidden sm:inline text-slate-700" aria-hidden="true">•</span>
             <button
               onClick={handleResetData}
               className="text-slate-500 hover:text-amber-400 transition cursor-pointer"
@@ -1328,7 +1328,7 @@ export default function App() {
 
       {/* Toast popup */}
       {toastMessage && (
-        <div className="fixed bottom-5 right-5 z-50 bg-[#0F172A] border border-emerald-500/50 text-white font-mono text-xs px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3">
+        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 sm:max-w-md z-50 bg-[#0F172A] border border-emerald-500/50 text-white font-mono text-xs px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>{toastMessage}</span>
         </div>

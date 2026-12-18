@@ -270,14 +270,14 @@ export function AuthForm({ initialMode = 'login', onAuthSuccess, compact = false
   return (
     <div className="space-y-4">
       {/* Mode switcher */}
-      <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#080C14] rounded-xl border border-slate-800 text-xs font-mono">
+      <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#080C14] rounded-xl border border-slate-800 text-[11px] sm:text-xs font-mono">
         <button
           type="button"
           onClick={() => {
             setIsRegister(false);
             setError(null);
           }}
-          className={`py-2 rounded-lg transition cursor-pointer ${
+          className={`py-2 px-2 rounded-lg transition cursor-pointer leading-tight ${
             !isRegister ? 'bg-slate-800 text-emerald-400 font-bold shadow-sm' : 'text-slate-400 hover:text-white'
           }`}
         >
@@ -289,7 +289,7 @@ export function AuthForm({ initialMode = 'login', onAuthSuccess, compact = false
             setIsRegister(true);
             setError(null);
           }}
-          className={`py-2 rounded-lg transition cursor-pointer ${
+          className={`py-2 px-2 rounded-lg transition cursor-pointer leading-tight ${
             isRegister ? 'bg-slate-800 text-emerald-400 font-bold shadow-sm' : 'text-slate-400 hover:text-white'
           }`}
         >

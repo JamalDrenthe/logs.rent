@@ -196,16 +196,16 @@ export function HomeTab({
       )}
 
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-b from-slate-900/90 via-[#080C14] to-[#080C14] p-6 sm:p-10 lg:p-14 shadow-2xl">
-        <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-800 bg-gradient-to-b from-slate-900/90 via-[#080C14] to-[#080C14] p-4 sm:p-8 lg:p-12 shadow-2xl">
+        <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-center">
           {/* Left Hero Content */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-xs">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>{isNl ? 'BETROUWBARE ACCOUNT & LOG MARKTPLAATS' : 'VERIFIED ACCOUNT & LOG EXCHANGE'}</span>
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6 min-w-0">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-[10px] sm:text-xs max-w-full">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+              <span className="truncate">{isNl ? 'BETROUWBARE ACCOUNT & LOG MARKTPLAATS' : 'VERIFIED ACCOUNT & LOG EXCHANGE'}</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+            <h1 className="fluid-hero font-extrabold text-white">
               {isNl ? (
                 <>
                   Huur &amp; Verhandel <br />
@@ -225,55 +225,55 @@ export function HomeTab({
               )}
             </h1>
 
-            <p className="text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed">
+            <p className="text-slate-300 text-sm sm:text-base lg:text-lg max-w-prose leading-relaxed">
               {isNl
                 ? 'Koop geverifieerde accounts in permanent eigendom of huur flexibel per dag. Alle transacties zijn beschermd met een verplichte zekerheidsborg en een gecontroleerde 2FA-overdracht.'
                 : 'Acquire verified digital accounts or rent them flexibly per day. All orders are protected with a security deposit and verified 2FA handoff.'}
             </p>
 
             {/* Main Action CTAs */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-2 font-mono">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2 font-mono">
               <button
                 onClick={() => onNavigate('logs')}
-                className="px-6 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition flex items-center gap-2.5 shadow-lg shadow-cyan-500/20 group"
+                className="px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 group cursor-pointer"
               >
-                <Store className="w-4 h-4 text-slate-950 group-hover:scale-110 transition-transform" />
+                <Store className="w-4 h-4 text-slate-950 group-hover:scale-110 transition-transform shrink-0" />
                 <span>{isNl ? 'Bekijk Logs Catalogus' : 'Browse Logs Catalog'}</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0" />
               </button>
 
               <button
                 onClick={() => onNavigate('rent')}
-                className="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition flex items-center gap-2.5 shadow-lg shadow-emerald-500/20 group"
+                className="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 group cursor-pointer"
               >
-                <TrendingUp className="w-4 h-4 text-slate-950 group-hover:scale-110 transition-transform" />
+                <TrendingUp className="w-4 h-4 text-slate-950 group-hover:scale-110 transition-transform shrink-0" />
                 <span>{isNl ? 'Open Rent Beurs' : 'Open Rent Exchange'}</span>
-                <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0" />
               </button>
 
               {userRole === 'visitor' ? (
                 <button
                   type="button"
                   onClick={() => onOpenAuthModal?.('register')}
-                  className="px-5 py-3.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-emerald-400 border border-emerald-500/30 font-bold text-sm transition flex items-center gap-2 shadow-md shadow-emerald-500/10 cursor-pointer"
+                  className="px-5 py-3 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-emerald-400 border border-emerald-500/30 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-md shadow-emerald-500/10 cursor-pointer"
                 >
-                  <User className="w-4 h-4 text-emerald-400" />
+                  <User className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>{isNl ? 'Start als Handelaar' : 'Join as Trader'}</span>
                 </button>
               ) : userRole === 'admin' ? (
                 <button
                   onClick={() => onNavigate('admin')}
-                  className="px-5 py-3.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-emerald-400 border border-emerald-500/40 font-bold text-sm transition flex items-center gap-2 shadow-md shadow-emerald-500/10"
+                  className="px-5 py-3 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-emerald-400 border border-emerald-500/40 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-md shadow-emerald-500/10 cursor-pointer"
                 >
-                  <ShieldAlert className="w-4 h-4 text-emerald-400" />
+                  <ShieldAlert className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>Admin Controle</span>
                 </button>
               ) : (
                 <button
                   onClick={onOpenListingModal}
-                  className="px-5 py-3.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-sm transition flex items-center gap-2"
+                  className="px-5 py-3 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <Plus className="w-4 h-4 text-emerald-400" />
+                  <Plus className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>{isNl ? 'Account Noteren' : 'List Asset'}</span>
                 </button>
               )}
@@ -380,7 +380,7 @@ export function HomeTab({
             <Layers className="w-3.5 h-3.5" />
             <span>{isNl ? 'TWEE MANIEREN VAN HANDELEN' : 'TWO WAYS TO TRADE'}</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <h2 className="fluid-h2 font-extrabold text-white">
             {isNl ? 'Kopen of huren: Logs versus Rent' : 'Buy or Rent: Logs versus Rent'}
           </h2>
           <p className="text-slate-400 text-sm">
@@ -494,7 +494,7 @@ export function HomeTab({
             <Building2 className="w-3.5 h-3.5" />
             <span>{isNl ? 'GECLASSIFICEERD ECOSYSTEEM' : 'CLASSIFIED ECOSYSTEM'}</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <h2 className="fluid-h2 font-extrabold text-white">
             {isNl ? 'Accounts & Bedrijven per Categorie' : 'Accounts & Companies by Category'}
           </h2>
           <p className="text-slate-400 text-sm">
@@ -691,13 +691,13 @@ export function HomeTab({
       </section>
 
       {/* 4. HOE HET WERKT (3-STAPPEN OVERDRACHT WORKFLOW) */}
-      <section className="rounded-3xl border border-slate-800 bg-[#0F172A]/80 p-8 sm:p-12 space-y-10">
+      <section className="rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#0F172A]/80 p-5 sm:p-8 lg:p-12 space-y-8 sm:space-y-10">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-emerald-400 font-mono text-xs">
-            <ShieldCheck className="w-3.5 h-3.5" />
+            <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
             <span>{isNl ? 'GEGARANDEERD VEILIG' : 'SECURITY GUARANTEED'}</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <h2 className="fluid-h2 font-extrabold text-white">
             {isNl ? 'Hoe werkt de Logs Rent Overdracht?' : 'How Does the Logs Rent Handoff Work?'}
           </h2>
           <p className="text-slate-400 text-sm">
@@ -892,9 +892,9 @@ export function HomeTab({
       </section>
 
       {/* 8. BOTTOM CALL TO ACTION BANNER */}
-      <section className="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950/40 via-[#0F172A] to-cyan-950/40 p-8 sm:p-12 text-center space-y-6 shadow-2xl">
+      <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950/40 via-[#0F172A] to-cyan-950/40 p-5 sm:p-8 lg:p-12 text-center space-y-6 shadow-2xl">
         <div className="max-w-2xl mx-auto space-y-3">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <h2 className="fluid-h2 font-extrabold text-white">
             {isNl ? 'Klaar om te beginnen op Logs Rent?' : 'Ready to Start on Logs Rent?'}
           </h2>
           <p className="text-slate-300 text-sm">
@@ -904,19 +904,19 @@ export function HomeTab({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-4 font-mono text-xs">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 font-mono text-xs">
           <button
             onClick={() => onNavigate('logs')}
-            className="px-6 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold transition flex items-center gap-2 shadow-lg shadow-cyan-500/20"
+            className="px-6 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold transition flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 cursor-pointer"
           >
-            <Store className="w-4 h-4" />
+            <Store className="w-4 h-4 shrink-0" />
             <span>{isNl ? 'Verken Logs Catalogus' : 'Explore Logs'}</span>
           </button>
           <button
             onClick={() => onNavigate('rent')}
-            className="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition flex items-center gap-2 shadow-lg shadow-emerald-500/20"
+            className="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 cursor-pointer"
           >
-            <TrendingUp className="w-4 h-4" />
+            <TrendingUp className="w-4 h-4 shrink-0" />
             <span>{isNl ? 'Open Rent Beurs & Orderboek' : 'Open Rent Exchange'}</span>
           </button>
         </div>

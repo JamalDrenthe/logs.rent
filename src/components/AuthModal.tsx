@@ -41,8 +41,8 @@ export function AuthModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-[#0F172A] border border-slate-700/80 w-full max-w-md rounded-2xl p-6 shadow-2xl relative font-sans my-auto">
+    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+      <div className="bg-[#0F172A] border border-slate-700/80 w-full max-w-md max-h-[92dvh] overflow-y-auto rounded-2xl p-4 sm:p-6 shadow-2xl relative font-sans my-auto">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 text-slate-400 hover:text-white transition p-1.5 rounded-lg hover:bg-slate-800"
